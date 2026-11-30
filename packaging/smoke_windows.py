@@ -150,6 +150,62 @@ def verify_exe(exe_path):
             finally:
                 terminate_process_tree(child, port=port)
 
+        # Replay the exact normal user lifecycle, on the SAME port, data
+        # directory and with the previous browser's cookie/form still present.
+        restart_cmd = [str(exe_path), "--port", str(port), "--no-browser"]
+        with log.open("w", encoding="utf-8") as out:
+            child = subprocess.Popen(restart_cmd, cwd=p, env=env, stdout=out, stderr=subprocess.STDOUT, **popen_kwargs)
+            try:
+                end = time.monotonic() + 40
+                while time.monotonic() < end:
+                    if child.poll() is not None:
+                        raise RuntimeError("Windows EXE stopped on immediate restart")
+                    try:
+                        status, _, body = req("/", cookie=cookie)
+                        break
+                    except OSError:
+                        time.sleep(0.2)
+                else:
+                    raise RuntimeError("Windows EXE restart timeout")
+                assert status == 401 and b"WIN-1" not in body
+                pages = list((p / "localapp/CommerceHub").glob("launch-*/Esnafci.html"))
+                assert len(pages) == 1
+                welcome = pages[0].read_text(encoding="utf-8")
+                new_code = re.search(r'id="access-code" value="([A-Za-z0-9_-]+)"', welcome).group(1)
+                new_csrf = re.search(rb'name="csrf" value="([^"]+)"', body).group(1).decode()
+                assert new_code != code and new_csrf != csrf
+                # A duplicate windowed run must be rejected without disturbing
+                # the active gate or presenting a second welcome code.
+                duplicate = subprocess.Popen(restart_cmd, cwd=p, env=env, stdout=out, stderr=subprocess.STDOUT, **popen_kwargs)
+                try:
+                    assert duplicate.wait(timeout=25) != 0
+                finally:
+                    terminate_process_tree(duplicate)
+                assert list((p / "localapp/CommerceHub").glob("launch-*/Esnafci.html")) == pages
+                status, headers, body = req("/login", {"csrf": csrf, "code": new_code}, cookie)
+                assert status == 403 and "Set-Cookie" not in headers
+                assert b'action="/login"' in body and new_csrf.encode() in body
+                assert new_code.encode() not in body and b"WIN-1" not in body
+                assert req("/login", {"csrf": new_csrf, "code": code})[0] == 403
+                status, headers, _ = req("/login", {"csrf": new_csrf, "code": " " + new_code + "\r\n"})
+                assert status == 303
+                new_cookie = headers["Set-Cookie"].split(";", 1)[0]
+                assert new_cookie != cookie
+                status, _, body = req("/?view=catalog", cookie=new_cookie)
+                assert status == 200 and b"WIN-1" in body
+                assert req("/logout", {"csrf": new_csrf}, new_cookie)[0] == 303
+                assert req("/", cookie=new_cookie)[0] == 401
+                status, headers, _ = req("/login", {"csrf": new_csrf, "code": new_code})
+                assert status == 303
+                new_cookie = headers["Set-Cookie"].split(";", 1)[0]
+                assert req("/shutdown", {"csrf": new_csrf}, new_cookie)[0] == 200
+                assert child.wait(timeout=25) == 0
+                assert not list((p / "localapp/CommerceHub").glob("launch-*/Esnafci.html"))
+                assert new_code not in log.read_text(encoding="utf-8")
+                print("WINDOWS_RESTART_RELOGIN_DUPLICATE_AND_STALE_FORM=PASS")
+            finally:
+                terminate_process_tree(child, port=port)
+
         target = p / "localapp/CommerceHub/commerce.sqlite3"
         with closing(sqlite3.connect(target)) as db:
             assert db.execute("SELECT cost,stock FROM products WHERE sku='WIN-1'").fetchone() == (1450, 6)

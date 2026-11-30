@@ -29,7 +29,9 @@ class LocalAccess:
         self._expire(now)
         if len(self._attempts) >= MAX_ATTEMPTS:
             return None, 429
-        if len(code) > 128 or not secrets.compare_digest(digest(code), self._code_digest):
+        # A copied one-time code may include accidental surrounding whitespace.
+        # Keep the original length bound and comparison; no internal changes.
+        if len(code) > 128 or not secrets.compare_digest(digest(code.strip(" \t\r\n")), self._code_digest):
             self._attempts.append(now)
             return None, 403
         self._attempts.clear()

@@ -4,7 +4,8 @@ import json
 from email import policy
 from email.parser import BytesParser
 from html import escape
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer as _HTTPServer
+import socket
 from pathlib import Path
 import secrets
 import sys
@@ -365,6 +366,17 @@ def theme_target(target):
         raise ValueError("Geçersiz dönüş adresi.")
     return parsed.path+("?" + urlencode({k:v[0] for k,v in qs.items()}) if qs else "")
 
+class HTTPServer(_HTTPServer):
+    """Keep a second Windows process from sharing the same loopback listener."""
+    def server_bind(self):
+        if sys.platform == "win32":
+            # Windows SO_REUSEADDR can admit an overlapping listener; reject
+            # duplicates explicitly. Never relax the loopback-only binding.
+            self.allow_reuse_address = False
+            self.allow_reuse_port = False
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
 def handler_for(path, token, port, demo=False, access=None):
     simulation.init(path)
     finance.init(path)
@@ -679,6 +691,11 @@ def handler_for(path, token, port, demo=False, access=None):
                     return self.reply(400,e(i18n.feedback("Tekrarlı alan.")))
                 data={k:v[0] for k,v in raw.items()}
                 if not secrets.compare_digest(data.pop("csrf","").encode("utf-8"),token.encode("utf-8")):
+                    # A tab from an earlier run has an expired form token. Reject
+                    # the submitted action, but return a fresh login form so the
+                    # user can enter the current code without a dead-end page.
+                    if access is not None and self.path=="/login":
+                        return self.login_page(403,i18n.t("loginInvalid"))
                     return self.reply(403,e(i18n.feedback("Geçersiz işlem anahtarı.")))
                 if self.path=="/language":
                     if set(data)!={"mode","return_to"} or data["mode"] not in i18n.LOCALES:
@@ -1058,8 +1075,11 @@ def serve(path,port,demo,open_browser=False,desktop=False):
     try:
         server=HTTPServer(("127.0.0.1",port),handler_for(path,secrets.token_urlsafe(32),port,demo=demo,access=access))
     except OSError as ex:
-        if ex.errno in (98,48,10048):
-            raise SystemExit(f"Port {port} kullanımda. Başka port seçin: python3 app.py --port 8766")
+        if ex.errno in (98,48,10048) or (sys.platform=="win32" and (ex.errno==10013 or getattr(ex,"winerror",None) in (10013,10048))):
+            if desktop and open_browser and sys.platform=="win32":
+                from host_browser import show_port_busy
+                show_port_busy(port)
+            raise SystemExit(f"Port {port} kullanımda / Port already in use.")
         raise
     print(f"Tarayıcı: http://127.0.0.1:{port}",flush=True)
     if demo: print("DEMO: Geçici örnek veriler. Normal çıkışta silinir.",flush=True)

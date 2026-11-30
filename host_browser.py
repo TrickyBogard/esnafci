@@ -58,6 +58,21 @@ def open_local_browser(port):
         return webbrowser.open(url, new=2)
 
 
+def show_port_busy(port):
+    """Visible error for a windowed Windows executable; no secrets or command line."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+    try:
+        ctypes.windll.user32.MessageBoxW(
+            None,
+            f"Yerel port {port} kullanımda. Esnafci açıksa önce uygulama içinden Çıkış yapın."
+            f"\n\nLocal port {port} is in use. If Esnafci is open, quit from its workspace first.",
+            "Esnafci", 0x30,
+        )
+    except (AttributeError, OSError):
+        pass  # still refuse the second server even if no desktop dialog is available
+
 def open_access_page(path):
     # The desktop receives only a file path or URI, never the code itself.
     # The portal passes a read-only file descriptor, without a host/home grant.
