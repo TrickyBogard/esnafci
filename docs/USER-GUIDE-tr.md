@@ -2,7 +2,7 @@
 
 [English user guide](USER-GUIDE.md) · [Türkçe kurulum rehberi](README-tr.md) · [İndirme / Releases](https://github.com/TrickyBogard/esnafci/releases)
 
-**v0.22.1-rc3 için.** Esnafci; ürün hazırlama, dosya tabanlı işlemler ve tahmini finans hesapları için ücretsiz, bağımsız, yerel öncelikli bir çalışma alanıdır. Doğrulanmış bir canlı pazaryeri entegratörü veya muhasebe programı değildir. Bu belge sınırlı halka açık ön sürümü anlatır; kararlı sürüm değildir. İlk kapsam Linux DEB/RPM/taşınabilir, Windows x64 taşınabilir ve tarayıcı geliştirme eklentileridir. macOS, AppImage ve Flatpak adayları bekletilir. İndirmeden önce sürümde gerçekten bulunan dosyaları ve [dağıtım durumunu](RELEASE.md) kontrol edin.
+**v0.22.1-rc3 için.** Esnafci; ürün hazırlama, dosya tabanlı işlemler ve tahmini finans hesapları için ücretsiz, bağımsız, yerel öncelikli bir çalışma alanıdır. Doğrulanmış bir canlı pazaryeri entegratörü veya muhasebe programı değildir. Bu belge sınırlı halka açık ön sürümü anlatır; kararlı sürüm değildir. İlk kapsam Linux DEB/RPM/taşınabilir ve tarayıcı geliştirme eklentileridir. Windows taşınabilir paket, bildirilen yeniden başlatma/giriş hatasının gerçek Windows incelemesi tamamlanana kadar bekletilir; macOS, AppImage ve Flatpak adayları da bekletilir. Aşağıdaki Windows adımları yalnız mevcut özel test adayları içindir. İndirmeden önce sürümde gerçekten bulunan dosyaları ve [dağıtım durumunu](RELEASE.md) kontrol edin.
 
 ## 1. Buradan başlayın — beş dakika
 
@@ -26,7 +26,7 @@ flowchart LR
 
 | Paket | Kullanım |
 |---|---|
-| Windows x64: `Esnafci-Windows-portable.zip` | ZIP dosyasını bütünüyle çıkartın ve `Esnafci.exe` dosyasına çift tıklayın. Normal kullanım için Python, Node.js veya terminal gerekmez. MSI veya Setup kurulum paketi değildir. |
+| Windows x64 (bekletiliyor; yalnız özel test adayı): `Esnafci-Windows-portable.zip` | ZIP dosyasını bütünüyle çıkartın ve `Esnafci.exe` dosyasına çift tıklayın. Normal kullanım için Python, Node.js veya terminal gerekmez. MSI veya Setup kurulum paketi değildir. |
 | Debian / Ubuntu / Linux Mint: `esnafci_0.22.1-rc3_all.deb` | Sistem paket kurucusuyla açın veya indirme dizininde aşağıdaki komutu çalıştırın. Ardından uygulama menüsünden Esnafci'yi açın. |
 | RPM: `esnafci-0.22.1-0.3.rc3.noarch.rpm` | Deneysel RPM yayın adayı. Hedef dağıtımda kurulum henüz doğrulanmadı. `.src.rpm` yeniden derleme içindir. |
 | Linux taşınabilir: `esnafci-linux-portable-0.22.1-rc3.tar.gz` | Arşivi açın ve içindeki `esnafci` başlatıcısını çalıştırın. Sistemde Python 3.10+, Pillow, openpyxl ve defusedxml bulunmalıdır. Kendi çalışma zamanını içeren AppImage değildir. |
@@ -49,7 +49,7 @@ cd Esnafci-Linux
 
 İsteğe bağlı olarak, açılan klasörde `python3 install-user.py` komutuyla yalnız kendi Linux hesabınıza menü kısayolu kurabilirsiniz. Bu adım sudo gerektirmez. Esnafci'yi root olarak çalıştırmayın. [Taşınabilir paket ayrıntıları](../README.md#portable-linux).
 
-Windows paketleri imzasız yayın adaylarıdır. Microsoft çalışma zamanı DLL'si eksik uyarısı alırsanız [Microsoft'un resmî ücretsiz x64 Visual C++ çalışma zamanını](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) kullanın. İşletim sisteminin güvenlik korumalarını devre dışı bırakmayın.
+Windows paketleri bu ön sürümde dağıtılmayan imzasız yayın adaylarıdır. Microsoft çalışma zamanı DLL'si eksik uyarısı alırsanız [Microsoft'un resmî ücretsiz x64 Visual C++ çalışma zamanını](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) kullanın. İşletim sisteminin güvenlik korumalarını devre dışı bırakmayın.
 
 ### Normal mod ve demo farkı
 
@@ -241,7 +241,7 @@ Eklenti simgesinden **Fiyat** sekmesini açın. Satış fiyatı, maliyet, iskont
 
 | Sorun | Ne yapmalıyım? |
 |---|---|
-| .py / .json kaynak dosyaları indirdim | Releases sayfasından işletim sistemi paketini alın; otomatik kaynak arşivini değil. Windows EXE taşınabilir ZIP içindedir. |
+| .py / .json kaynak dosyaları indirdim | Releases sayfasından işletim sistemi paketini alın; otomatik kaynak arşivini değil. Windows taşınabilir paket şimdilik bekletiliyor; kaynak ZIP'inde EXE bulunmaz. |
 | Tarayıcı açılmadı veya yerel adres cevap vermiyor | Önceden çalışan başka Esnafci var mı kontrol edin; güvenli biçimde kapatın. Bir kez yeniden açıp karşılama sayfasını kullanın. Tarayıcı doğru portu açıyor mu kontrol edin. Hizmeti internete açmayın. |
 | Giriş kodu reddedildi | Mevcut çalıştırmanın özel karşılama sayfasındaki kodu kullanın; eski kodlar geçersizdir. Sayfayı paylaşmayın. Tekrarlanan hatalı denemelerden sonra en az 60 saniye bekleyin. |
 | XLSX reddediliyor veya aktarım hata veriyor | Doğru biçimi seçin, zorunlu alanları ve satır önizlemesini kontrol edin, düz değer veya CSV kullanın. Koruma önlemlerini kaldırmayın. |
