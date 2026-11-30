@@ -1,5 +1,7 @@
 """Optional real Chromium GUI-flow smoke: disposable data; no host-browser launch."""
 from pathlib import Path
+import argparse
+import shutil
 import socket
 import sys
 import tempfile
@@ -16,7 +18,19 @@ import host_browser
 def main():
     from playwright.sync_api import sync_playwright
 
-    with tempfile.TemporaryDirectory(prefix="esnafci-graphical-") as tmp:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--executable", help="Existing Chromium-compatible browser binary")
+    args = parser.parse_args()
+    # Match smoke_browser.py: use a full installed browser, not an uninstalled
+    # Playwright headless-shell revision. Never download a browser here.
+    with tempfile.TemporaryDirectory(prefix="esnafci-graphical-") as tmp, sync_playwright() as pw:
+        bundled = Path(pw.chromium.executable_path)
+        binary = args.executable or (str(bundled) if bundled.is_file() else None)
+        if not binary:
+            binary = next((path for name in ("chromium", "chromium-browser", "google-chrome", "brave-browser") if (path := shutil.which(name))), None)
+        if not binary:
+            parser.exit(2, "GRAPHICAL_SMOKE=BLOCKED; REASON=BROWSER_MISSING\n")
+
         db = Path(tmp) / "catalog.sqlite3"
         core.init(db)
         with socket.socket() as sock:
@@ -42,27 +56,26 @@ def main():
             thread = threading.Thread(target=serve, daemon=True)
             thread.start()
             assert opened.wait(15) and not errors and len(files) == 1
-            with sync_playwright() as pw:
-                browser = pw.chromium.launch()
-                try:
-                    context = browser.new_context(locale="tr-TR", viewport={"width": 1280, "height": 900})
-                    welcome = context.new_page()
-                    welcome.goto(files[0].as_uri())
-                    code = welcome.locator("#access-code").input_value()
-                    assert code and code not in welcome.url
-                    with context.expect_page() as popup:
-                        welcome.get_by_role("link", name="Esnafci'yi aç / Open Esnafci").click()
-                    ui = popup.value
-                    ui.wait_for_load_state()
-                    assert ui.url == f"http://127.0.0.1:{port}/"
-                    ui.locator('input[name="code"]').fill(code)
-                    ui.locator('form[action="/login"] button').click()
-                    ui.locator('form[action="/shutdown"] button').wait_for()
-                    assert code not in ui.url
-                    ui.locator('form[action="/shutdown"] button').click()
-                    ui.get_by_text("Uygulama kapatıldı.", exact=False).wait_for()
-                finally:
-                    browser.close()
+            browser = pw.chromium.launch(executable_path=binary, headless=True, timeout=15000)
+            try:
+                context = browser.new_context(locale="tr-TR", viewport={"width": 1280, "height": 900})
+                welcome = context.new_page()
+                welcome.goto(files[0].as_uri())
+                code = welcome.locator("#access-code").input_value()
+                assert code and code not in welcome.url
+                with context.expect_page() as popup:
+                    welcome.get_by_role("link", name="Esnafci'yi aç / Open Esnafci").click()
+                ui = popup.value
+                ui.wait_for_load_state()
+                assert ui.url == f"http://127.0.0.1:{port}/"
+                ui.locator('input[name="code"]').fill(code)
+                ui.locator('form[action="/login"] button').click()
+                ui.locator('form[action="/shutdown"] button').wait_for()
+                assert code not in ui.url
+                ui.locator('form[action="/shutdown"] button').click()
+                ui.get_by_text("Uygulama kapatıldı.", exact=False).wait_for()
+            finally:
+                browser.close()
             thread.join(10)
             assert not thread.is_alive() and not files[0].exists() and not errors
         print("REAL_CHROMIUM_PRIVATE_WELCOME_LOGIN_QUIT=PASS")
