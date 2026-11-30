@@ -1,5 +1,6 @@
-"""Run on Windows with PyInstaller installed. Portable console executable."""
+"""Run on Windows with PyInstaller installed. Portable windowed executable."""
 import os
+import re
 import shutil
 import tempfile
 import subprocess
@@ -10,9 +11,42 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_licenses import pillow_license_path
 from brand_assets import write_ico
 ROOT=Path(__file__).resolve().parents[1]
+# Use the OS-installed Microsoft runtime rather than redistributing its DLLs.
+_RUNTIME_PATTERN = r"(?i)^(?:vcruntime|msvcp|concrt|vcomp|vccorlib)\d+[\w]*\.dll$"
+
+
+def is_microsoft_runtime(name):
+    return bool(re.fullmatch(_RUNTIME_PATTERN, name.replace("\\", "/").rsplit("/", 1)[-1]))
+
+
+def filter_spec(spec):
+    source = spec.read_text(encoding="utf-8")
+    marker = "pyz = PYZ(a.pure)"
+    if source.count(marker) != 1:
+        raise RuntimeError("Unexpected PyInstaller spec; cannot safely filter native DLLs.")
+    code = (
+        "import re\n"
+        f"_runtime = re.compile({_RUNTIME_PATTERN!r})\n"
+        "def _keep(entry):\n"
+        "    return not _runtime.fullmatch(entry[0].replace(chr(92), '/').rsplit('/', 1)[-1])\n"
+        "a.binaries = [entry for entry in a.binaries if _keep(entry)]\n"
+        "a.datas = [entry for entry in a.datas if _keep(entry)]\n"
+    )
+    spec.write_text(source.replace(marker, code + marker), encoding="utf-8")
+
+
+def verify_no_microsoft_runtime(executable):
+    from PyInstaller.archive.readers import CArchiveReader
+    names = CArchiveReader(str(executable)).toc
+    unexpected = sorted(name for name in names if is_microsoft_runtime(name))
+    if unexpected:
+        raise RuntimeError(f"Microsoft runtime unexpectedly bundled: {unexpected}")
+    print("WINDOWS_EXTERNAL_VC_RUNTIME=PASS")
+
+
 def build():
-    args=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--onefile","--noconsole","--name","Esnafci",
-          "--distpath",str(ROOT/"dist"),"--workpath",str(ROOT/"build"),"--specpath",str(ROOT/"build"),
+    args=[sys.executable,"-m","PyInstaller.utils.cliutils.makespec","--onefile","--noconsole","--name","Esnafci",
+          "--specpath",str(ROOT/"build"),
           "--collect-all","PIL","--collect-all","openpyxl","--collect-all","defusedxml"]
     for directory in ("assets","samples","tests/fixtures","locales"):
         args+=["--add-data",str(ROOT/directory)+os.pathsep+directory]
@@ -27,7 +61,14 @@ def build():
         write_ico(icon)
         args += ["--icon", str(icon)]
         args += ["--add-data",str(notice)+os.pathsep+"licenses",str(ROOT/"desktop.py")]
+        (ROOT/"build").mkdir(parents=True, exist_ok=True)
         subprocess.run(args,cwd=ROOT,check=True)
+        spec = ROOT/"build/Esnafci.spec"
+        filter_spec(spec)
+        subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
+                        "--distpath", str(ROOT/"dist"), "--workpath", str(ROOT/"build"),
+                        str(spec)], cwd=ROOT, check=True)
+        verify_no_microsoft_runtime(ROOT/"dist/Esnafci.exe")
     # Ship the project license beside the executable, rather than distributing a bare binary.
     with zipfile.ZipFile(ROOT/"dist/Esnafci-Windows-portable.zip", "w", compression=zipfile.ZIP_DEFLATED) as bundle:
         bundle.write(ROOT/"dist/Esnafci.exe", "Esnafci.exe")

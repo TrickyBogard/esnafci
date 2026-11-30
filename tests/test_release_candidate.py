@@ -127,13 +127,18 @@ class ReleaseCandidateTests(unittest.TestCase):
             wheel = root / "wheel-license"
             wheel.write_bytes(b"wheel license test fixture")
             def mock_freeze(args, **kwargs):
+                if args[2] == "PyInstaller":
+                    self.assertIn("a.binaries = [entry", (root / "build/Esnafci.spec").read_text(encoding="utf-8"))
+                    (root / "dist/Esnafci.exe").write_bytes(b"mock executable; not a native build")
+                    return
                 data_args = [args[i + 1] for i, value in enumerate(args) if value == "--add-data"]
                 source, dest = next(value.rsplit(os.pathsep, 1) for value in data_args if "Pillow-wheel-LICENSE.txt" in value)
                 self.assertEqual(dest, "licenses")
                 self.assertEqual(Path(source).read_bytes(), wheel.read_bytes())
-                (root / "dist/Esnafci.exe").write_bytes(b"mock executable; not a native build")
-            with patch.object(win, "ROOT", root), patch.object(win, "pillow_license_path", return_value=wheel), patch.object(win.subprocess, "run", side_effect=mock_freeze):
+                (root / "build/Esnafci.spec").write_text("pyz = PYZ(a.pure)", encoding="utf-8")
+            with patch.object(win, "ROOT", root), patch.object(win, "pillow_license_path", return_value=wheel), patch.object(win.subprocess, "run", side_effect=mock_freeze), patch.object(win, "verify_no_microsoft_runtime") as verify:
                 win.build()
+                verify.assert_called_once_with(root / "dist/Esnafci.exe")
             with zipfile.ZipFile(root / "dist/Esnafci-Windows-portable.zip") as bundle:
                 self.assertIsNone(bundle.testzip())
                 for doc in docs:
@@ -141,6 +146,28 @@ class ReleaseCandidateTests(unittest.TestCase):
                 self.assertEqual(bundle.read("licenses/Pillow-wheel-LICENSE.txt"), wheel.read_bytes())
                 self.assertEqual(bundle.read("licenses/project.txt"), b"license")
                 self.assertEqual(bundle.read("licenses/nested/source.txt"), b"nested notice")
+
+    def test_windows_spec_excludes_microsoft_runtime(self):
+        from types import SimpleNamespace
+        win = _load("packaging/build_windows.py", "build_windows")
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = Path(tmp) / "Esnafci.spec"
+            spec.write_text("pyz = PYZ(a.pure)", encoding="utf-8")
+            win.filter_spec(spec)
+            runtime = [("VCRUNTIME140.dll", "", "BINARY"),
+                       ("native\\vcruntime140_1.dll", "", "BINARY"),
+                       ("folder/msvcp140.dll", "", "BINARY")]
+            safe = [("python314.dll", "", "BINARY"), ("_ssl.pyd", "", "BINARY"),
+                    ("libcrypto-3.dll", "", "BINARY")]
+            a = SimpleNamespace(binaries=runtime + safe, datas=runtime + safe, pure=[])
+            exec(spec.read_text(encoding="utf-8"), {"a": a, "PYZ": lambda x: x})
+            self.assertEqual(a.binaries, safe)
+            self.assertEqual(a.datas, safe)
+            self.assertTrue(all(win.is_microsoft_runtime(x[0]) for x in runtime))
+            self.assertFalse(any(win.is_microsoft_runtime(x[0]) for x in safe))
+            spec.write_text("unexpected template", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                win.filter_spec(spec)
 
     def test_macos_info_plist_version_fields(self):
         mac = _load("packaging/build_macos.py", "build_macos")

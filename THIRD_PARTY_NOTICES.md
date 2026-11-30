@@ -23,6 +23,18 @@ Upstream references: [CPython 3.14.10](https://www.python.org/downloads/release/
 | Node.js | JavaScript tests and build workflow | Not shipped in the application bundles according to current packaging scripts; verify before release. |
 | Inno Setup | Optional Windows installer | Exact version, edition, redistribution terms and any bundled compiler/runtime notices are **not verified**. Installer build/test remains disabled; do not distribute it until cleared. |
 
+## Windows portable candidate — native runtime handling
+
+The Windows build deliberately excludes the Microsoft Visual C++ runtime DLLs
+from PyInstaller's collected binaries/data and verifies their absence in the
+actual executable archive before creating the portable ZIP. If needed, users
+install the [official Microsoft Visual C++ Redistributable (x64)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+separately. The Esnafci ZIP does not redistribute that installer.
+The exact CPython PCbuild dependency notices for bzip2, libffi, mpdecimal, XZ,
+zlib-ng and Zstandard are included under [licenses/windows-cpython](licenses/windows-cpython/SOURCES.txt).
+SQLite upstream identifies its deliverable library as public domain.
+These additions do not constitute a blanket legal clearance of every binary.
+
 ## Transitive / compiled components still requiring verification
 
 - Pillow 13.0.0's platform wheel carries an upstream `dist-info/licenses/LICENSE` containing notices for Brotli, bzip2, dav1d, FreeType, HarfBuzz, LCMS2, libavif, libjpeg, liblzma, libpng, libtiff, libwebp, libyuv, OpenJPEG, RAQM, XCB and zlib. Both macOS ZIP artifacts from CI run 46396315648 were inspected and contained the 70,307-byte upstream wheel notice. The initial AppImage and Flatpak inventories also identify the full wheel notice. Verify the matching notice in each newly built artifact, including the future Windows portable ZIP. The short repository copy `Pillow-MIT-CMU.txt` is only the base Pillow license and is not a substitute for the complete wheel license file.

@@ -1067,7 +1067,9 @@ def serve(path,port,demo,open_browser=False,desktop=False):
     from desktop_launch import access_page
     from host_browser import open_access_page, open_local_browser
     # GUI launch and windowed Windows smoke use a private file, not console output.
-    graphical = desktop and access is not None and (open_browser or sys.stdout is None)
+    # Frozen Windows desktop uses a private page even when stdout is redirected.
+    frozen_windows = sys.platform == "win32" and getattr(sys, "frozen", False)
+    graphical = desktop and access is not None and (open_browser or sys.stdout is None or frozen_windows)
     if access is not None and not graphical:
         print("Yerel giriş kodu (bu başlatma için): "+access.code,flush=True)
     try:

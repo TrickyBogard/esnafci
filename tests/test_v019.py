@@ -70,11 +70,11 @@ class TestRelease(unittest.TestCase):
                 if tag=="script":self.scripts.append(a.get("src"))
                 if tag=="a":self.links.append(a.get("href"))
                 if "id" in a:self.ids.append(a["id"])
-        p=Tags();p.feed((ROOT/"extension/panel.html").read_text())
+        p=Tags();p.feed((ROOT/"extension/panel.html").read_text(encoding="utf-8"))
         self.assertEqual(p.scripts,["locales.js","math.js","panel.js"])
         self.assertEqual(p.links,["http://127.0.0.1:8766/","https://ai-mam-core.pages.dev"])
         self.assertEqual(len(p.ids),len(set(p.ids)))
     def test_no_network_client(self):
-        code=(ROOT/"extension/panel.js").read_text()+"\n"+(ROOT/"extension/math.js").read_text()
+        code=(ROOT/"extension/panel.js").read_text(encoding="utf-8")+"\n"+(ROOT/"extension/math.js").read_text(encoding="utf-8")
         for forbidden in ("fetch(","XMLHttpRequest","WebSocket","sendBeacon","eval(","new Function("):
             self.assertNotIn(forbidden,code)

@@ -142,10 +142,12 @@ app.serve(Path(sys.argv[1]), int(sys.argv[2]), False,
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / "catalog.sqlite3"
             core.init(path)
-            for windowed in (False, True):
-                with self.subTest(windowed=windowed):
+            for windowed, frozen_windows in ((False, False), (True, False), (False, True)):
+                with self.subTest(windowed=windowed, frozen_windows=frozen_windows):
                     output = None if windowed else io.StringIO()
-                    with (patch.object(app, "HTTPServer") as server,
+                    with (patch.object(sys, "platform", "win32" if frozen_windows else sys.platform),
+                          patch.object(sys, "frozen", frozen_windows, create=True),
+                          patch.object(app, "HTTPServer") as server,
                           patch.object(host_browser, "open_access_page") as browser,
                           patch.object(desktop_launch, "access_page", wraps=desktop_launch.access_page) as welcome,
                           contextlib.redirect_stdout(output)):
@@ -153,9 +155,12 @@ app.serve(Path(sys.argv[1]), int(sys.argv[2]), False,
                     browser.assert_not_called()
                     server.return_value.serve_forever.assert_called_once_with()
                     server.return_value.server_close.assert_called_once_with()
-                    self.assertEqual(welcome.call_count, int(windowed))
-                    if not windowed:
-                        self.assertIn("Yerel giriş kodu", output.getvalue())
+                    self.assertEqual(welcome.call_count, int(windowed or frozen_windows))
+                    if output is not None:
+                        if frozen_windows:
+                            self.assertNotIn("Yerel giriş kodu", output.getvalue())
+                        else:
+                            self.assertIn("Yerel giriş kodu", output.getvalue())
                     self.assertFalse(list(Path(root).glob("launch-*/Esnafci.html")))
 
     def test_no_terminal_packaging_recipe(self):

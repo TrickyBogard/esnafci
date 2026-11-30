@@ -1,0 +1,15 @@
+Esnafci Windows x64 portable package
+
+The Microsoft Visual C++ v14 runtime DLLs are deliberately not included.
+If your system reports a missing VCRUNTIME140 or MSVCP140 DLL, install the
+official, free Microsoft Visual C++ Redistributable (x64) from:
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+
+After installation, extract the entire Esnafci portable ZIP and double-click
+Esnafci.exe. No terminal, Python or Node.js is required for ordinary use.
+This application is unsigned; do not disable Windows security protections.
+
+Microsoft Visual C++ v14 calisma zamani DLL dosyalari pakete eklenmemistir.
+Eksik DLL uyarisi alirsaniz yukaridaki resmi Microsoft x64 paketini kurun.
+ZIP'i ayiklayin ve Esnafci.exe dosyasina cift tiklayin. Normal kullanimda
+terminal, Python veya Node.js gerekmez.

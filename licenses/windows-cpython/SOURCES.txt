@@ -1,0 +1,12 @@
+CPython 3.14.10 PCbuild dependency source notices.
+Source pins: https://github.com/python/cpython/blob/v3.14.10/PCbuild/get_externals.bat
+
+bzip2-1.0.8-LICENSE.txt  81a37eab7a5be1a34456f38adb74928cc9073e9b  https://github.com/python/cpython-source-deps/blob/bzip2-1.0.8/LICENSE
+libffi-3.4.4-LICENSE.txt  75d1bce11f9118ccfd96b24a2e49af078da1b469  https://github.com/python/cpython-source-deps/blob/libffi-3.4.4/LICENSE
+mpdecimal-4.0.0-LICENSE.txt  a78c3f6abf749f384a54d1fad0a2800457cfead7  https://github.com/python/cpython-source-deps/blob/mpdecimal-4.0.0/COPYRIGHT.txt
+xz-5.2.5-LICENSE.txt  20e60d5b2427334e1fec6701e7c5ad0da0bc8a5d  https://github.com/python/cpython-source-deps/blob/xz-5.2.5/COPYING
+zlib-ng-2.2.4-LICENSE.txt  e866d7ac18620a2229727e3a0512ab688176cbd8  https://github.com/python/cpython-source-deps/blob/zlib-ng-2.2.4/LICENSE.md
+zstd-1.5.7-LICENSE.txt  75800288cc243f164b9d130f125e2ffae28f8e39  https://github.com/python/cpython-source-deps/blob/zstd-1.5.7/LICENSE
+
+SQLite deliverable library: upstream identifies it as public domain. https://sqlite.org/copyright.html
+XZ notice distinguishes public-domain liblzma from the licenses for other XZ components.
