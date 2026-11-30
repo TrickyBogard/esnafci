@@ -2,6 +2,15 @@
 
 Esnafci welcomes contributions in English or Turkish. This repository is in private release preparation; public contributions will open after the maintainer approves the release.
 
+## Documentation languages
+
+English is the primary repository language for the README, technical documentation,
+issue and pull request templates, commit messages and release notes. Preserve existing
+Turkish documentation and welcome contributions or reports in Turkish. Keep the
+[Turkish user guide](docs/README-tr.md) linked from the main README. The 30 application
+and browser-extension UI locales are a separate translation effort; matching full
+repository documentation in every UI language is not required.
+
 ## Where to start
 
 - Report a bug using the bug template.

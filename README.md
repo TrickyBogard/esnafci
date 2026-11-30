@@ -1,4 +1,4 @@
-# Esnafci / E-Ticaret Merkezi
+# Esnafci
 
 **Free, open-source, local-first e-commerce tools from Türkiye.**
 **Ücretsiz, açık kaynak, yerel öncelikli e-ticaret araçları.**
@@ -17,7 +17,7 @@ Esnafci is an independent community software project. It is not an official inte
 
 [🇹🇷 Türkçe rehber](docs/README-tr.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md) · [Version history (TR)](docs/HISTORY-tr.md) · [Terms](TERMS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Private release preparation: the last native CI run was on `main` commit `219fafe`, before the current privacy/legal branch. Both macOS architecture builds and smoke checks passed as unsigned candidates. Windows EXE launch/authentication/migration checks passed, but the job failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in CI. Linux was skipped in that run. The `privacy-legal-hardening` branch has not yet had a CI run; it now targets Python 3.14.10 and pins `et-xmlfile`, so all affected platform builds must be rerun before acceptance. No public release or store submission is authorized. See [test status](TEST-RESULTS.txt) and [release gates](docs/RELEASE.md).
+Private release preparation: the last native CI run was on `main` commit `219fafe`, before the current privacy/legal branch. Both macOS architecture builds and smoke checks passed as unsigned candidates. Windows EXE launch/authentication/migration checks passed, but the job failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in CI. Linux was skipped in that run. The current clean repository has not run native CI; the build recipe now targets Python 3.14.10 and pins `et-xmlfile`, so all affected platform builds must be rerun before acceptance. No public release or store submission is authorized. See [test status](TEST-RESULTS.txt) and [release gates](docs/RELEASE.md).
 
 ## What's available
 
@@ -60,7 +60,7 @@ python test_all.py
 
 Existing `python3 app.py --demo --port 8766` and `upgrade.py` flows remain available. Installed persistent data moves to the per-user data directory **only when you explicitly migrate**. See the [migration guide](docs/README-tr.md).
 
-Windows & macOS: source includes native build recipes (`packaging/build_windows.py`, `packaging/smoke_windows.py`, `packaging/build_macos.py`) and native CI jobs (`windows-latest`, `macos-15`, `macos-15-intel`). The previous `main` run built and smoke-tested both macOS architectures successfully as unsigned candidates. Windows EXE launch, authentication and migration checks passed, but the job failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in the CI release path pending license clearance. The current privacy/legal branch has not yet been tested on these native runners. See [packaging](docs/RELEASE.md). Never disable security protections or OS Gatekeeper/SmartScreen controls to install untrusted files.
+Windows & macOS: source includes native build recipes (`packaging/build_windows.py`, `packaging/smoke_windows.py`, `packaging/build_macos.py`) and native CI jobs (`windows-latest`, `macos-15`, `macos-15-intel`). The previous `main` run built and smoke-tested both macOS architectures successfully as unsigned candidates. Windows EXE launch, authentication and migration checks passed, but the job failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in the CI release path pending license clearance. The current Esnafci source has not yet been tested on these native runners. See [packaging](docs/RELEASE.md). Never disable security protections or OS Gatekeeper/SmartScreen controls to install untrusted files.
 
 ## Browser extension release candidates
 
@@ -81,6 +81,15 @@ cd Esnafci-Linux
 ```
 
 Requires Python, Pillow, openpyxl and defusedxml already available on the host. This is not AppImage and is not a self-contained runtime; installation-free for Esnafci itself. Tested by extraction and local HTTP smoke. Installed and portable persistent modes share the same user's database, so do not run them simultaneously. Optional account-only application-menu install: from the extracted folder run `python3 install-user.py` (no sudo); start `~/.local/bin/esnafci-portable --demo`. Separate versioned application files never overwrite the Debian package.
+
+## Additional Linux distribution formats
+
+- RPM: local unsigned build recipe available for testing, targeting RPM distributions
+  that provide the declared Python dependencies (Fedora first). Actual RPM build,
+  installation and uninstall tests remain pending. See [release build instructions](docs/RELEASE.md).
+- AppImage and Flatpak: planned; not yet built or supported.
+- Source and portable tar.gz remain available. No public distribution is authorized
+  until release gates are satisfied.
 
 ## Development and trust
 

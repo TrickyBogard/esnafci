@@ -1,0 +1,50 @@
+%global __brp_python_bytecompile %{nil}
+
+Name: esnafci
+Version: 0.22.1
+Release: 0.3.rc3
+Summary: Free local-first e-commerce toolkit
+License: Apache-2.0
+URL: https://github.com/TrickyBogard/esnafci
+Source0: %{name}-%{version}.tar.gz
+BuildArch: noarch
+Requires: python3 >= 3.10
+Requires: python3dist(pillow)
+Requires: python3dist(openpyxl)
+Requires: python3dist(defusedxml)
+Conflicts: commerce-hub
+
+%description
+Local catalog, product image preparation, file imports, finance and offline
+marketplace simulations. No marketplace write operations. Uses the host's
+Python and distribution-managed Python dependencies.
+
+%prep
+%setup -q
+
+%build
+# No compilation, downloads or bundled interpreter.
+
+%install
+mkdir -p "%{buildroot}"
+cp -a opt usr "%{buildroot}/"
+
+%files
+%license /opt/esnafci/LICENSE
+%license /opt/esnafci/NOTICE
+%license /opt/esnafci/licenses
+%doc /opt/esnafci/PRIVACY.md
+%doc /opt/esnafci/TERMS.md
+%doc /opt/esnafci/SECURITY.md
+%doc /opt/esnafci/THIRD_PARTY_NOTICES.md
+%dir /opt/esnafci
+/opt/esnafci/*.py
+/opt/esnafci/requirements.txt
+/opt/esnafci/assets
+/opt/esnafci/samples
+/opt/esnafci/marketplace
+/opt/esnafci/tests
+/opt/esnafci/locales
+/usr/bin/esnafci
+/usr/share/applications/esnafci.desktop
+/usr/share/icons/hicolor/scalable/apps/esnafci.svg
