@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 import os
 import tempfile
+import branding
 
 
 @contextmanager
@@ -21,9 +22,9 @@ def access_page(directory, port, code):
 <title>Esnafci · Local access / Yerel giriş</title><style>
 body{{font:17px system-ui,sans-serif;background:#f5f7f9;color:#1b2936;margin:0;padding:24px}}
 main{{max-width:560px;margin:8vh auto;background:white;border:1px solid #d3dce4;border-radius:16px;padding:28px}}
-h1{{margin-top:0}} small{{color:#465565}} input{{box-sizing:border-box;width:100%;padding:12px;font:15px monospace;border:1px solid #9aabba;border-radius:8px}}
+h1{{margin-top:0;display:flex;align-items:center;gap:12px}} h1 svg{{width:48px;height:48px;flex-shrink:0}} small{{color:#465565}} input{{box-sizing:border-box;width:100%;padding:12px;font:15px monospace;border:1px solid #9aabba;border-radius:8px}}
 a{{display:inline-block;margin:12px 0;padding:13px 20px;background:#125c4a;color:white;border-radius:8px;text-decoration:none;font-weight:bold}}
-</style></head><body><main><h1>Esnafci</h1>
+</style></head><body><main><h1>{branding.svg_markup()}Esnafci</h1>
 <p><b>Yerel çalışma alanı hazır.</b> Aşağıdaki özel giriş kodunu kopyalayın ve Esnafci'yi açın.</p>
 <p lang="en"><b>Your local workspace is ready.</b> Copy the private access code below, then open Esnafci.</p>
 <label for="access-code">Giriş kodu / Access code</label>

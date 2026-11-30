@@ -1,2 +1,4 @@
 # Preserve upstream license and copyright notices byte-for-byte.
 licenses/** -text
+# Generated vector identity must match across platform checkouts.
+*.svg text eol=lf

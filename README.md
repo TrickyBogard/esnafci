@@ -1,5 +1,7 @@
 # Esnafci
 
+<img src="assets/esnafci.svg" alt="Esnafci logo" width="88" height="88">
+
 **Free, open-source, local-first e-commerce tools from Türkiye.**
 **Ücretsiz, açık kaynak, yerel öncelikli e-ticaret araçları.**
 

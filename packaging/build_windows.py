@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_licenses import pillow_license_path
+from brand_assets import write_ico
 ROOT=Path(__file__).resolve().parents[1]
 def build():
     args=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--onefile","--noconsole","--name","Esnafci",
@@ -22,6 +23,9 @@ def build():
     with tempfile.TemporaryDirectory(prefix="esnafci-licenses-") as staging:
         notice = Path(staging)/"Pillow-wheel-LICENSE.txt"
         shutil.copy2(pillow_notice, notice)
+        icon = Path(staging)/"Esnafci.ico"
+        write_ico(icon)
+        args += ["--icon", str(icon)]
         args += ["--add-data",str(notice)+os.pathsep+"licenses",str(ROOT/"desktop.py")]
         subprocess.run(args,cwd=ROOT,check=True)
     # Ship the project license beside the executable, rather than distributing a bare binary.

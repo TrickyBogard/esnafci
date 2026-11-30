@@ -17,6 +17,7 @@ import app
 import core
 import desktop_launch
 import host_browser
+import branding
 
 
 class DesktopLaunchTests(unittest.TestCase):
@@ -95,6 +96,11 @@ class DesktopLaunchTests(unittest.TestCase):
                                 raise
                             time.sleep(.05)
                     self.assertEqual(status, 401)
+                    mark_status, mark_headers, mark_body = req("/assets/esnafci.svg")
+                    self.assertEqual(mark_status, 200)
+                    self.assertEqual(mark_headers["Content-Type"], "image/svg+xml")
+                    self.assertEqual(mark_body, branding.svg_markup().encode("utf-8"))
+                    self.assertEqual(req("/assets/workspace.js")[0], 401)
                     csrf = re.search(rb'name="csrf" value="([^"]+)"', body).group(1).decode()
                     self.assertEqual(req("/shutdown", {"csrf": csrf})[0], 403)
                     status, headers, _ = req("/login", {"csrf": csrf, "code": code})

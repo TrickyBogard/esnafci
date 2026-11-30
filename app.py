@@ -463,6 +463,9 @@ def handler_for(path, token, port, demo=False, access=None):
                 return self.reply(403,e(i18n.feedback("Geçersiz host.")))
             self.path=clean_navigation_tracking(self.path)
             parsed=urlsplit(self.path)
+            # Only the fixed, trusted product mark is public before local login.
+            if parsed.path=="/assets/esnafci.svg" and not parsed.query:
+                return self.binary((Path(__file__).resolve().parent/"assets"/"esnafci.svg").read_bytes(),"image/svg+xml")
             if access is not None and not access.valid(self.session_token()):
                 return self.login_page()
             if parsed.path=="/assets/workspace.js" and not parsed.query:

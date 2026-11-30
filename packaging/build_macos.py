@@ -11,6 +11,7 @@ import zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_licenses import pillow_license_path
+from brand_assets import write_icns
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.22.1-rc3"
@@ -37,6 +38,7 @@ def info_plist(bundle_version=BUNDLE_VERSION, rc_version=VERSION):
     return {
         "CFBundleDevelopmentRegion": "en",
         "CFBundleExecutable": "Esnafci",
+        "CFBundleIconFile": "Esnafci.icns",
         "CFBundleGetInfoString": f"Esnafci {rc_version}",
         "CFBundleIdentifier": "io.github.trickybogard.commercehub",
         "CFBundleInfoDictionaryVersion": "6.0",
@@ -149,6 +151,7 @@ def main():
     resources_dir = contents / "Resources"
     macos_dir.mkdir(parents=True)
     resources_dir.mkdir(parents=True)
+    write_icns(resources_dir / "Esnafci.icns")
 
     shutil.copytree(build_dir / "dist" / "EsnafciBin", resources_dir / "EsnafciBin", symlinks=True)
     for doc in ("LICENSE", "NOTICE", "PRIVACY.md", "TERMS.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"):

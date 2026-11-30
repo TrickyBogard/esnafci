@@ -1,5 +1,7 @@
 # Esnafci — Türkçe kurulum ve kullanım
 
+<img src="../assets/esnafci.svg" alt="Esnafci logosu" width="88" height="88">
+
 Türkiye'de başlayan ücretsiz ve açık kaynaklı bağımsız proje. Yeni marka adı için resmî marka incelemesi henüz tamamlanmadı. Eski yerel veri yolları ve dosya formatları uyumluluk için aynen korunur.
 
 v0.22.1-rc3, evrensel kanal profili, dosya eşleştirme sihirbazı, güvenli yükleme şablonu dışa aktarımı ve RC2 özelliklerini koruyan açık kaynak yayın adayıdır. Ücretli özellik, abonelik, hesap zorunluluğu, izleyici veya reklam ağı yok. Masaüstünde ve eklentide 30 dil desteği vardır (Türkçe ana kaynak, İngilizce temel sözlük ve 28 dil için yardımcı masaüstü çevirileri — ana dili konuşan insan incelemesi ve etkileşimli RTL erişilebilirlik kontrolü beklenmektedir). Dinamik hata istisnaları ve örnek veri kayıtlarının bir kısmı Türkçe/İngilizce kalabilir. Canlı API doğrulanmadı; mağazaya yazma ve canlı tarayıcı otomasyonu kapalıdır. Makro, formül, harici bağlantı, gömülü nesne, pivot/çizim içeren XLSX şablonları ve 3 ondalıklı para birimleri (ör. BHD, KWD) desteklenmez ve açıkça reddedilir.
