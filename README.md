@@ -85,9 +85,12 @@ Requires Python, Pillow, openpyxl and defusedxml already available on the host. 
 ## Additional Linux distribution formats
 
 - RPM: local unsigned build recipe available for testing, targeting RPM distributions
-  that provide the declared Python dependencies (Fedora first). Actual RPM build,
-  installation and uninstall tests remain pending. See [release build instructions](docs/RELEASE.md).
-- AppImage and Flatpak: planned; not yet built or supported.
+  that provide the declared Python dependencies (Fedora first). Both binary and
+  source RPM built on Linux Mint; target installation and uninstall tests remain pending. See [release build instructions](docs/RELEASE.md).
+- AppImage: native x86_64 build recipe with frozen Python runtime, checked upstream
+  tool/runtime assets, extracted-image demo and migration checks. Private candidate;
+  native build, FUSE launch, supported-distribution and bundled-license review pending.
+- Flatpak: planned; not yet built or supported.
 - Source and portable tar.gz remain available. No public distribution is authorized
   until release gates are satisfied.
 

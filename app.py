@@ -1052,8 +1052,10 @@ def serve(path,port,demo,open_browser=False):
     print("Durdurmak için Ctrl+C. Canlı API bağlantısı yok.",flush=True)
     if open_browser:
         import webbrowser
+        from host_browser import open_local_browser
         try:
-            webbrowser.open(f"http://127.0.0.1:{port}",new=2)
+            if not open_local_browser(port):
+                print("Tarayıcıyı elle açın / Open the URL manually.",flush=True)
         except (OSError,webbrowser.Error):
             print("Tarayıcıyı elle açın / Open the URL manually.",flush=True)
     try:
