@@ -5,11 +5,14 @@ import sys
 import tarfile
 import tempfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from archive_metadata import neutral_tar_owner
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.22.1"
 RELEASE = "0.3.rc3"
 NAME = f"esnafci-{VERSION}"
+BUILDHOST = "esnafci-build"
 POLICY = ("LICENSE", "NOTICE", "requirements.txt", "PRIVACY.md", "TERMS.md",
           "SECURITY.md", "THIRD_PARTY_NOTICES.md")
 DIRECTORIES = ("assets", "samples", "marketplace", "tests/fixtures", "locales", "licenses")
@@ -39,6 +42,23 @@ def stage_payload(root, stage):
         item.chmod(0o755 if item.is_dir() or item == stage / "usr/bin/esnafci" else 0o644)
 
 
+def rpmbuild_args(top, spec):
+    # RPM 4.18 supports both macros without root/fakeroot.
+    return ["rpmbuild", "--define", f"_topdir {top}",
+            "--define", f"_buildhost {BUILDHOST}",
+            "--define", "_srcdefattr (-,root,root)", "-ba", str(spec)]
+
+
+def verify_rpm_privacy(artifact):
+    metadata = subprocess.check_output(
+        ["rpm", "-qp", "--qf",
+         "%{BUILDHOST}\n[%{FILEUSERNAME}:%{FILEGROUPNAME}\n]", str(artifact)],
+        text=True).splitlines()
+    if len(metadata) < 2 or metadata[0] != BUILDHOST or any(
+            owner != "root:root" for owner in metadata[1:]):
+        raise RuntimeError("Non-neutral RPM owner or build host; refusing distribution.")
+
+
 def main():
     if sys.platform != "linux":
         raise SystemExit("RPM builds require Linux.")
@@ -52,11 +72,10 @@ def main():
         payload = top / NAME
         stage_payload(ROOT, payload)
         with tarfile.open(top / "SOURCES" / f"{NAME}.tar.gz", "w:gz") as archive:
-            archive.add(payload, arcname=NAME)
+            archive.add(payload, arcname=NAME, filter=neutral_tar_owner)
         spec = top / "SPECS/esnafci.spec"
         shutil.copyfile(ROOT / "packaging/esnafci.spec.in", spec)
-        subprocess.run(["rpmbuild", "--define", f"_topdir {top}", "-ba", str(spec)],
-                       cwd=top, check=True)
+        subprocess.run(rpmbuild_args(top, spec), cwd=top, check=True)
         binary = top / "RPMS/noarch" / f"{NAME}-{RELEASE}.noarch.rpm"
         source = top / "SRPMS" / f"{NAME}-{RELEASE}.src.rpm"
         if not binary.is_file() or not source.is_file():
@@ -73,6 +92,8 @@ def main():
                      "usr/bin/esnafci", "usr/share/applications/esnafci.desktop"):
             if "/" + path not in files:
                 raise RuntimeError(f"Missing RPM payload: {path}")
+        for artifact in (binary, source):
+            verify_rpm_privacy(artifact)
         out = ROOT / "dist"
         out.mkdir(exist_ok=True)
         for artifact in (binary, source):
