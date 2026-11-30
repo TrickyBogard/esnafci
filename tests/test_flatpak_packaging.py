@@ -1,5 +1,6 @@
 """Offline checks for the Flatpak recipe; no actual SDK/sandbox execution."""
 import hashlib
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -9,6 +10,7 @@ from unittest.mock import Mock, patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packaging"))
 import build_flatpak as fp
+import host_browser
 
 
 class FlatpakRecipeTests(unittest.TestCase):
@@ -39,6 +41,35 @@ class FlatpakRecipeTests(unittest.TestCase):
             self.assertIn("Comment[tr]=", (work / "esnafci.desktop").read_text(encoding="utf-8"))
             self.assertIn('exec /usr/bin/python3 /app/share/esnafci/desktop.py "$@"',
                           (work / "esnafci-launcher").read_text(encoding="utf-8"))
+
+    def test_flatpak_opens_private_file_and_loopback_with_portal_only(self):
+        with tempfile.TemporaryDirectory(prefix="esnafci test ") as tmp:
+            page = Path(tmp) / "Esnafci.html"
+            page.write_text("a synthetic private code", encoding="utf-8")
+            with (patch.object(host_browser, "in_flatpak", return_value=True),
+                  patch.object(host_browser.webbrowser, "open") as fallback,
+                  patch.object(host_browser.subprocess, "run", return_value=Mock(returncode=0)) as runner):
+                self.assertTrue(host_browser.open_access_page(page))
+                self.assertTrue(host_browser.open_local_browser(8766))
+                self.assertEqual([c.args[0] for c in runner.call_args_list], [
+                    ["/usr/bin/xdg-open", str(page.resolve())],
+                    ["/usr/bin/xdg-open", "http://127.0.0.1:8766"],
+                ])
+                for call in runner.call_args_list:
+                    self.assertEqual(call.kwargs, {
+                        "stdin": subprocess.DEVNULL, "timeout": 30, "check": False})
+                fallback.assert_not_called()
+
+    def test_flatpak_handoff_fails_closed(self):
+        with (patch.object(host_browser, "in_flatpak", return_value=True),
+              patch.object(host_browser.webbrowser, "open") as fallback,
+              patch.object(host_browser.subprocess, "run") as runner):
+            runner.return_value = Mock(returncode=4)
+            self.assertFalse(host_browser.open_local_browser(8766))
+            for exc in (FileNotFoundError(), subprocess.TimeoutExpired("xdg-open", 30)):
+                runner.side_effect = exc
+                self.assertFalse(host_browser.open_local_browser(8766))
+            fallback.assert_not_called()
 
     def test_wheel_digest_verified_and_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

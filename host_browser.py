@@ -1,6 +1,8 @@
 """Open the local UI without imposing frozen Linux library paths on host browsers."""
 from contextlib import contextmanager
 import os
+from pathlib import Path
+import subprocess
 import sys
 import webbrowser
 
@@ -28,12 +30,39 @@ def host_library_path():
             os.environ[key] = current
 
 
+def in_flatpak():
+    return sys.platform.startswith("linux") and Path("/.flatpak-info").is_file()
+
+
+def open_flatpak(target):
+    # Freedesktop's sandbox xdg-open forwards URLs and local files to the
+    # desktop portal (OpenURI / OpenFile). Unlike Python's browser discovery,
+    # it does not require DISPLAY or WAYLAND_DISPLAY in the sandbox.
+    # Pass a single literal path/URL, never an auth code or a shell command.
+    try:
+        result = subprocess.run(
+            ["/usr/bin/xdg-open", str(target)], stdin=subprocess.DEVNULL,
+            timeout=30, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    # Zero means the portal accepted the request, not that a user accepted
+    # an application chooser or that the browser rendered the page.
+    return result.returncode == 0
+
+
 def open_local_browser(port):
+    url = f"http://127.0.0.1:{port}"
+    if in_flatpak():
+        return open_flatpak(url)
     with host_library_path():
-        return webbrowser.open(f"http://127.0.0.1:{port}", new=2)
+        return webbrowser.open(url, new=2)
 
 
 def open_access_page(path):
-    # The browser receives only a file URI, never the authentication code.
+    # The desktop receives only a file path or URI, never the code itself.
+    # The portal passes a read-only file descriptor, without a host/home grant.
+    path = path.resolve()
+    if in_flatpak():
+        return open_flatpak(path)
     with host_library_path():
-        return webbrowser.open(path.resolve().as_uri(), new=2)
+        return webbrowser.open(path.as_uri(), new=2)
