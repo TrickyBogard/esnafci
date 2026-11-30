@@ -89,8 +89,11 @@ Requires Python, Pillow, openpyxl and defusedxml already available on the host. 
   source RPM built on Linux Mint; target installation and uninstall tests remain pending. See [release build instructions](docs/RELEASE.md).
 - AppImage: native x86_64 build recipe with frozen Python runtime, checked upstream
   tool/runtime assets, extracted-image demo and migration checks. Private candidate;
-  native build, FUSE launch, supported-distribution and bundled-license review pending.
-- Flatpak: planned; not yet built or supported.
+  native x86_64 Mint build, extraction, demo and migration checks passed; direct FUSE
+  launch, supported-distribution and bundled-license review pending.
+- Flatpak: private x86_64 build recipe for Freedesktop 25.08, offline hash-locked
+  dependency installation and a separate sandboxed data directory. Real build and
+  target installation pending; see [release build instructions](docs/RELEASE.md).
 - Source and portable tar.gz remain available. No public distribution is authorized
   until release gates are satisfied.
 
