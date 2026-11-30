@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe kullanım kılavuzu](USER-GUIDE-tr.md) · [Project README](../README.md) · [Downloads / Releases](https://github.com/TrickyBogard/esnafci/releases)
 
-**Applies to v0.22.1-rc3.** Esnafci is a free, independent, local-first workspace for product preparation, file-based workflows and indicative financial calculations. It is not a verified production marketplace integration or an accounting system. This guide describes the current release candidate; it does not authorize distribution of private candidates. Check the release's actual assets and [distribution status](RELEASE.md) before downloading.
+**Applies to v0.22.1-rc3.** Esnafci is a free, independent, local-first workspace for product preparation, file-based workflows and indicative financial calculations. It is not a verified production marketplace integration or an accounting system. This guide describes the limited public preview, not a stable release. Linux DEB/RPM/portable, Windows x64 portable and browser extension development ZIPs are the initial scope. macOS, AppImage and Flatpak candidates are withheld. Check the release's actual assets and [distribution status](RELEASE.md) before downloading.
 
 ## 1. Start here — five minutes
 

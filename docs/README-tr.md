@@ -2,11 +2,13 @@
 
 <img src="../assets/esnafci.svg" alt="Esnafci logosu" width="88" height="88">
 
-Türkiye'de başlayan ücretsiz ve açık kaynaklı bağımsız proje. Yeni marka adı için resmî marka incelemesi henüz tamamlanmadı. Eski yerel veri yolları ve dosya formatları uyumluluk için aynen korunur.
+Türkiye'de başlayan ücretsiz ve açık kaynaklı bağımsız proje. Bu sınırlı bir halka açık ön sürümdür (prerelease), kararlı veya üretimde doğrulanmış sürüm değildir. Yeni marka adı için resmî marka incelemesi henüz tamamlanmadı; tescil veya hukuki uygunluk garantisi ileri sürülmez. Eski yerel veri yolları ve dosya formatları uyumluluk için aynen korunur.
 
 v0.22.1-rc3, evrensel kanal profili, dosya eşleştirme sihirbazı, güvenli yükleme şablonu dışa aktarımı ve RC2 özelliklerini koruyan açık kaynak yayın adayıdır. Ücretli özellik, abonelik, hesap zorunluluğu, izleyici veya reklam ağı yok. Masaüstünde ve eklentide 30 dil desteği vardır (Türkçe ana kaynak, İngilizce temel sözlük ve 28 dil için yardımcı masaüstü çevirileri — ana dili konuşan insan incelemesi ve etkileşimli RTL erişilebilirlik kontrolü beklenmektedir). Dinamik hata istisnaları ve örnek veri kayıtlarının bir kısmı Türkçe/İngilizce kalabilir. Canlı API doğrulanmadı; mağazaya yazma ve canlı tarayıcı otomasyonu kapalıdır. Makro, formül, harici bağlantı, gömülü nesne, pivot/çizim içeren XLSX şablonları ve 3 ondalıklı para birimleri (ör. BHD, KWD) desteklenmez ve açıkça reddedilir.
 
 **Canlı pazaryeri durumu: TEST EDİLMEDİ / DOĞRULANMADI.** Gerçek satıcı hesaplarına ve gerekli erişim bilgilerine ulaşamadığımız için hiçbir canlı pazaryeri API veya gerçek mağaza uçtan uca testi tamamlanmadı. Altı pazaryeri hedefi için yalnızca sentetik verilerle çevrimdışı otomatik test yapılmıştır.
+
+**[Güncel ön sürümü GitHub Releases üzerinden indirin](https://github.com/TrickyBogard/esnafci/releases).** İlk dağıtım kapsamı: Linux DEB, deneysel RPM ve kaynak RPM, taşınabilir Linux, Windows x64 taşınabilir ZIP, Chromium/Firefox/Opera imzasız eklenti ZIP'leri. macOS, Flatpak ve AppImage kalan dağıtım/lisans ve gizlilik incelemeleri nedeniyle bekletilir. MSI veya Setup kurucusu yoktur.
 
 **İlk defa mı kullanıyorsunuz?** [Adım adım kullanım kılavuzu (Türkçe)](USER-GUIDE-tr.md) · [English user guide](USER-GUIDE.md). Doğru paketi indirme, ilk ürünü oluşturma, görsel hazırlama, dosya eşleştirme, fiyat/katkı hesabı, finans, simülasyonlar ve yedekleme rehberde örneklerle anlatılır.
 
@@ -24,7 +26,7 @@ Esnafci bağımsız bir açık kaynak yazılım projesidir. Herhangi bir pazarye
 
 Windows x64 R2 taşınabilir ZIP paketi gerçek Windows derlemesi ve otomatik EXE başlatma, yerel giriş, güvenli çıkış ve verileri koruyan taşıma testlerinden geçti. ZIP'i bütünüyle ayıkla ve `Esnafci.exe` dosyasına çift tıkla; normal kullanımda terminal, Python veya Node.js gerekmiyor. Eksik Microsoft çalışma zamanı DLL uyarısı alırsan [resmî ücretsiz Microsoft x64 çalışma zamanı](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) ayrı kurulabilir. Paket imzasızdır; işletim sistemi güvenlik korumalarını devre dışı bırakma.
 
-macOS Intel ve Apple Silicon için ZIP/DMG yayın adaylarının yerel mimarilerde CI derleme ve temel çalıştırma testleri geçti. Noter onayı, Developer ID imzası ve kişisel Mac üzerinde Finder testi doğrulanmadı. Bunlar kamuya açık kararlı sürüm değil, test adaylarıdır.
+macOS Intel ve Apple Silicon için ZIP/DMG yayın adaylarının yerel mimarilerde CI derleme ve temel çalıştırma testleri geçti. Noter onayı, Developer ID imzası ve kişisel Mac üzerinde Finder testi doğrulanmadı. Bunlar ilk halka açık ön sürümün indirme paketlerine dahil değildir; kalan yerel bağımlılık/lisans ve gizlilik incelemeleri açık test adaylarıdır.
 
 ## Linux Mint / Ubuntu
 

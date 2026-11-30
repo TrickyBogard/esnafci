@@ -2,11 +2,11 @@
 
 ## Release status
 
-The repository is under private release preparation. Reviewed v0.22.1-rc3 source is staged privately. No public release, independent security audit, or live marketplace API verification is claimed here.
+v0.22.1-rc3 is a limited public release candidate, not a production-ready marketplace integration. No independent comprehensive security audit or live marketplace API verification is claimed. See [release scope](docs/RELEASE.md) for withheld distributions.
 
 ## Report privately
 
-GitHub private vulnerability reporting has not yet been verified as enabled for this repository. Until it is confirmed, do not publish exploit details in an issue. No verified private reporting channel is currently configured. The maintainer must enable and test GitHub private vulnerability reporting before public release; until then, the project should not invite external vulnerability submissions. Never post credentials, API keys, sessions, MFA codes, real sales/order data, customer identities or private logs. Use redacted, synthetic evidence. Do not test against someone else's account or production marketplace.
+Use the repository's [Security tab](https://github.com/TrickyBogard/esnafci/security) and **Report a vulnerability** when private vulnerability reporting is enabled. The maintainer must enable and verify this facility before publishing the initial download release. If the private option is unavailable, do not post exploit details in public issues. Never post credentials, API keys, sessions, MFA codes, real sales/order data, customer identities or private logs. Use redacted, synthetic evidence. Do not test against someone else's account or production marketplace.
 
 ## Contribution and release safety
 
@@ -34,4 +34,4 @@ Türkçe: Güvenlik açıklarının ayrıntılarını herkese açık issue'larda
 - Independent security review of local HTTP authentication, file import/export, marketplace adapters and desktop packaging.
 - Verify GitHub private vulnerability reporting is enabled and the contact path works.
 - Verify native Windows/macOS permissions and the actual built dependency/SBOM inventory.
-- Complete trademark clearance before public repository visibility or distribution.
+- Complete trademark clearance for stable branding and store listings; a limited preview does not imply clearance.

@@ -2,7 +2,7 @@
 
 **Status:** Draft for review. This document describes the current application design; it is not a legal determination that every use is outside privacy law.  
 **Project:** Esnafci (maintainer-approved candidate name; trademark clearance is pending).
-**Contact:** For non-sensitive project or privacy questions, open a GitHub issue without personal data. No personal email address is published. GitHub private vulnerability reporting is not yet verified as enabled; do not post vulnerability details publicly.
+**Contact:** For non-sensitive project or privacy questions, open a GitHub issue without personal data. No personal email address is published. For vulnerabilities use the repository Security tab's private reporting facility when available, as described in [SECURITY.md](SECURITY.md). Do not post vulnerability details publicly.
 
 ## 1. What the software does
 
@@ -62,7 +62,7 @@ Esnafci is not designed to collect children's data or special-category/sensitive
 
 ## 8. Changes and contact
 
-This notice must be reviewed whenever data flows, telemetry, hosting, marketplace connectors, support channels or distribution methods change. For non-sensitive privacy questions, use a GitHub issue. A private vulnerability-reporting route must be enabled and tested before the project invites security reports. Never include actual customer records or secrets in a public report.
+This notice must be reviewed whenever data flows, telemetry, hosting, marketplace connectors, support channels or distribution methods change. For non-sensitive privacy questions, use a GitHub issue. Private vulnerability reporting must be enabled and verified before publishing the initial download release; follow the current online security policy. Never include actual customer records or secrets in a public report.
 
 ---
 

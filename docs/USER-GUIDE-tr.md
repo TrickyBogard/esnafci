@@ -2,7 +2,7 @@
 
 [English user guide](USER-GUIDE.md) · [Türkçe kurulum rehberi](README-tr.md) · [İndirme / Releases](https://github.com/TrickyBogard/esnafci/releases)
 
-**v0.22.1-rc3 için.** Esnafci; ürün hazırlama, dosya tabanlı işlemler ve tahmini finans hesapları için ücretsiz, bağımsız, yerel öncelikli bir çalışma alanıdır. Doğrulanmış bir canlı pazaryeri entegratörü veya muhasebe programı değildir. Bu belge mevcut yayın adayını anlatır; özel test paketlerini dağıtma izni vermez. İndirmeden önce sürümde gerçekten bulunan dosyaları ve [dağıtım durumunu](RELEASE.md) kontrol edin.
+**v0.22.1-rc3 için.** Esnafci; ürün hazırlama, dosya tabanlı işlemler ve tahmini finans hesapları için ücretsiz, bağımsız, yerel öncelikli bir çalışma alanıdır. Doğrulanmış bir canlı pazaryeri entegratörü veya muhasebe programı değildir. Bu belge sınırlı halka açık ön sürümü anlatır; kararlı sürüm değildir. İlk kapsam Linux DEB/RPM/taşınabilir, Windows x64 taşınabilir ve tarayıcı geliştirme eklentileridir. macOS, AppImage ve Flatpak adayları bekletilir. İndirmeden önce sürümde gerçekten bulunan dosyaları ve [dağıtım durumunu](RELEASE.md) kontrol edin.
 
 ## 1. Buradan başlayın — beş dakika
 
