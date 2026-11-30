@@ -13,6 +13,8 @@
 
 Manage your local product catalog, costs, indicative contribution, images, imported finance records, and safe offline simulations.
 
+**New to Esnafci?** [Step-by-step user guide (English)](docs/USER-GUIDE.md) · [Adım adım kullanım kılavuzu (Türkçe)](docs/USER-GUIDE-tr.md). Learn which package to download, prepare a sample product, use file templates, calculate contribution, understand the simulations, and back up your data.
+
 ## Project status
 
 Esnafci is an independent community software project. It is not an official integration, marketplace partner, accounting product or promise of production readiness. Marketplace names are used only to identify compatibility targets; no affiliation or endorsement is claimed. Feedback and real seller workflows are welcome.
@@ -47,10 +49,10 @@ The application has no paid tiers or subscription fees. Desktop and extension ha
 
 ## Quick start
 
-Linux Mint / Ubuntu:
+Linux Mint / Ubuntu (run in the directory containing the downloaded DEB; when building from source, the file is inside `dist/`):
 
 ```sh
-sudo apt install ./dist/esnafci_0.22.1-rc3_all.deb
+sudo apt install ./esnafci_0.22.1-rc3_all.deb
 esnafci --demo
 ```
 
@@ -82,8 +84,10 @@ The browser extension localizes the complete calculator, bulk tool, help, errors
 
 ## Portable Linux
 
+From the directory containing the downloaded archive (source builds put it in `dist/`):
+
 ```sh
-tar -xzf dist/esnafci-linux-portable-0.22.1-rc3.tar.gz
+tar -xzf esnafci-linux-portable-0.22.1-rc3.tar.gz
 cd Esnafci-Linux
 ./esnafci --demo
 ```

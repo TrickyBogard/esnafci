@@ -8,6 +8,8 @@ v0.22.1-rc3, evrensel kanal profili, dosya eşleştirme sihirbazı, güvenli yü
 
 **Canlı pazaryeri durumu: TEST EDİLMEDİ / DOĞRULANMADI.** Gerçek satıcı hesaplarına ve gerekli erişim bilgilerine ulaşamadığımız için hiçbir canlı pazaryeri API veya gerçek mağaza uçtan uca testi tamamlanmadı. Altı pazaryeri hedefi için yalnızca sentetik verilerle çevrimdışı otomatik test yapılmıştır.
 
+**İlk defa mı kullanıyorsunuz?** [Adım adım kullanım kılavuzu (Türkçe)](USER-GUIDE-tr.md) · [English user guide](USER-GUIDE.md). Doğru paketi indirme, ilk ürünü oluşturma, görsel hazırlama, dosya eşleştirme, fiyat/katkı hesabı, finans, simülasyonlar ve yedekleme rehberde örneklerle anlatılır.
+
 ## Proje durumu
 
 Esnafci bağımsız bir açık kaynak yazılım projesidir. Herhangi bir pazaryerinin resmî entegratörü, iş ortağı veya onaylı ürünü değildir. Pazaryeri adları yalnızca uyumluluk hedeflerini belirtmek için kullanılır; bağlılık veya onay iddiası yoktur. Canlı bağlantılar ve üretim kullanımı doğrulanmadan üretime hazır olduğu ileri sürülmez.
@@ -26,10 +28,10 @@ macOS Intel ve Apple Silicon için ZIP/DMG yayın adaylarının yerel mimarilerd
 
 ## Linux Mint / Ubuntu
 
-İndirdiğin ana paketi aç, çalışma klasöründe terminal aç.
+İndirilen DEB dosyasının bulunduğu klasörde terminal aç (kaynaktan derlediğinde dosya `dist/` içindedir).
 
 ```bash
-sudo apt install ./dist/esnafci_0.22.1-rc3_all.deb
+sudo apt install ./esnafci_0.22.1-rc3_all.deb
 esnafci --demo
 ```
 
@@ -39,8 +41,10 @@ Veriler Linux'ta varsayılan olarak `~/.local/share/CommerceHub/commerce.sqlite3
 
 ## Kurulum yapmadan Linux taşınabilir paket
 
+İndirilen taşınabilir arşivin bulunduğu klasörde (kaynak derlemesinde `dist/`):
+
 ```bash
-tar -xzf dist/esnafci-linux-portable-0.22.1-rc3.tar.gz
+tar -xzf esnafci-linux-portable-0.22.1-rc3.tar.gz
 cd Esnafci-Linux
 ./esnafci --demo
 ```
@@ -59,7 +63,7 @@ Hedef varsa üzerine yazılmaz. Kaynak değişmez. Kurulu uygulama dosyaları il
 
 ## Eklenti kurulumu (geliştirme testi)
 
-1. dist altında kendi tarayıcına uygun extension klasörünü kullan:
+1. Kendi tarayıcına uygun eklenti ZIP dosyasını çıkart (kaynak derlemesinde doğrudan `dist/` altındaki klasör de kullanılabilir):
    - Chrome / Brave / Edge: extension-chromium
    - Firefox: extension-firefox
    - Opera: extension-opera
