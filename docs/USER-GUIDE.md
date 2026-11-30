@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe kullanım kılavuzu](USER-GUIDE-tr.md) · [Project README](../README.md) · [Downloads / Releases](https://github.com/TrickyBogard/esnafci/releases)
 
-**Applies to v0.22.1-rc3.** Esnafci is a free, independent, local-first workspace for product preparation, file-based workflows and indicative financial calculations. It is not a verified production marketplace integration or an accounting system. This guide describes the limited public preview, not a stable release. Linux DEB/RPM/portable and browser extension development ZIPs are the initial scope. Windows portable is withheld pending native investigation of a reported restart/re-login failure; Intel and Apple Silicon ZIPs are available in the [separate macOS ZIP preview](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-macos-preview); DMG, AppImage and Flatpak remain withheld. Windows instructions below are retained for existing private test candidates only. Check the release's actual assets and [distribution status](RELEASE.md) before downloading.
+**Applies to v0.22.1-rc3.** Esnafci is a free, independent, local-first workspace for product preparation, file-based workflows and indicative financial calculations. It is not a verified production marketplace integration or an accounting system. This guide describes the limited public preview, not a stable release. Linux DEB/RPM/portable and browser extension development ZIPs are the initial scope. The [Windows x64 portable preview](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-windows-preview) includes a correction for the reported restart/re-login failure; native automated retests passed, personal-device retesting remains pending; Intel and Apple Silicon ZIPs are available in the [separate macOS ZIP preview](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-macos-preview); DMG, AppImage and Flatpak remain withheld. Check the release's actual assets and [distribution status](RELEASE.md) before downloading.
 
 ## 1. Start here — five minutes
 
@@ -26,7 +26,7 @@ flowchart LR
 
 | Package | How to use it |
 |---|---|
-| Windows x64 (withheld; private test candidate only): `Esnafci-Windows-portable.zip` | Extract the entire ZIP and double-click `Esnafci.exe`. No Python, Node.js or terminal is required for ordinary use. This is not an MSI or Setup installer. |
+| [Windows x64 portable preview](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-windows-preview): `Esnafci-Windows-portable.zip` (Windows 10/11 x64) | Extract the entire ZIP and double-click `Esnafci.exe`. No Python, Node.js or terminal is required for ordinary use. This is not an MSI or Setup installer. |
 | Debian / Ubuntu / Linux Mint: `esnafci_0.22.1-rc3_all.deb` | Open with the system package installer, or run the command below in the download directory. Then start Esnafci from the applications menu. |
 | RPM: `esnafci-0.22.1-0.3.rc3.noarch.rpm` | Experimental RPM-format candidate. Target-distribution installation is not yet verified. The `.src.rpm` is for rebuilding, not ordinary installation. |
 | Linux portable: `esnafci-linux-portable-0.22.1-rc3.tar.gz` | Extract and run the included `esnafci` launcher; requires host Python 3.10+, Pillow, openpyxl and defusedxml. Not a self-contained AppImage. |
@@ -50,7 +50,7 @@ cd Esnafci-Linux
 
 For an optional account-only Linux menu installation, run `python3 install-user.py` inside the extracted folder. No sudo is needed for that step. Never run Esnafci itself as root. See the [portable instructions](../README.md#portable-linux).
 
-Windows packages are unsigned candidates withheld from this preview. If a Microsoft runtime DLL is missing, use [Microsoft's official free x64 Visual C++ redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). Do not disable operating-system security protections.
+The Windows portable preview is unsigned. Native automated restart/re-login passed; personal-device testing is pending. If a Microsoft runtime DLL is missing, use [Microsoft's official free x64 Visual C++ redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). Do not disable operating-system security protections.
 
 ### Normal mode versus demo
 
@@ -242,7 +242,7 @@ Open **Pricing** from the extension icon. Enter sale price, cost, discount %, co
 
 | Problem | What to do |
 |---|---|
-| I downloaded .py / .json source files | Go to Releases, use the platform asset, not the automatic source archive. Windows portable is currently withheld; the source ZIP does not contain an EXE. |
+| I downloaded .py / .json source files | Go to Releases, use the platform asset, not the automatic source archive. Use `Esnafci-Windows-portable.zip` from the [Windows x64 portable preview](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-windows-preview); the source ZIP does not contain an EXE. |
 | Browser did not open or local address does not respond | Check whether another Esnafci instance is already running; close it safely. Start once again, using the supplied welcome page. Check whether the browser is using the correct port. Do not expose the service to the internet. |
 | Access code rejected | Copy the code from the current run's private welcome page; prior codes are invalid. Do not share the page. After repeated failed attempts wait at least 60 seconds before retrying. |
 | XLSX rejected or import error | Select the correct format, check required fields and row preview, use plain values or CSV. Do not bypass parser safeguards. |
