@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 import socket
 import tempfile
-import threading
+import subprocess
+import sys
 import time
 import unittest
 from unittest.mock import patch
@@ -47,19 +48,6 @@ class DesktopLaunchTests(unittest.TestCase):
             with socket.socket() as sock:
                 sock.bind(("127.0.0.1", 0))
                 port = sock.getsockname()[1]
-            opened = threading.Event()
-            page_ref = []
-            errors = []
-            def browser(page):
-                page_ref.append(page)
-                opened.set()
-                return True
-            def start():
-                try:
-                    app.serve(path, port, False, open_browser=True, desktop=True)
-                except BaseException as exc:
-                    errors.append(exc)
-                    opened.set()
             def req(route, fields=None, cookie=None, origin=True):
                 headers = {}
                 if cookie:
@@ -76,17 +64,41 @@ class DesktopLaunchTests(unittest.TestCase):
                     return response.status, dict(response.getheaders()), response.read()
                 finally:
                     conn.close()
-            out = io.StringIO()
-            with patch.object(host_browser, "open_access_page", side_effect=browser), contextlib.redirect_stdout(out):
-                thread = threading.Thread(target=start, daemon=True)
-                thread.start()
-                self.assertTrue(opened.wait(12))
-                self.assertFalse(errors, errors)
-                self.assertEqual(len(page_ref), 1)
-                page = page_ref[0]
-                code = re.search(r'id="access-code" value="([A-Za-z0-9_-]+)"', page.read_text(encoding="utf-8")).group(1)
+            # Launch the real HTTP server in a separate process. Slow native
+            # initialization (including OS name resolution) must not outlive a
+            # browser mock or the temporary database on test failure.
+            child_code = """
+from pathlib import Path
+import sys
+import app
+import host_browser
+
+def browser(page):
+    print("WELCOME_READY", flush=True)
+    return True
+
+host_browser.open_access_page = browser
+app.serve(Path(sys.argv[1]), int(sys.argv[2]), False,
+          open_browser=True, desktop=True)
+"""
+            logfile = Path(root) / "launch.log"
+            with logfile.open("wb") as output:
+                child = subprocess.Popen(
+                    [sys.executable, "-c", child_code, str(path), str(port)],
+                    cwd=Path(__file__).resolve().parents[1],
+                    stdout=output, stderr=subprocess.STDOUT)
                 try:
-                    end = time.monotonic() + 6
+                    deadline = time.monotonic() + 90
+                    while "WELCOME_READY" not in logfile.read_text(encoding="utf-8", errors="replace"):
+                        self.assertIsNone(child.poll(), "Launcher exited before the private welcome page")
+                        if time.monotonic() >= deadline:
+                            self.fail("Launcher did not reach the private welcome page within 90s")
+                        time.sleep(.05)
+                    pages = list(Path(root).glob("launch-*/Esnafci.html"))
+                    self.assertEqual(len(pages), 1)
+                    page = pages[0]
+                    code = re.search(r'id="access-code" value="([A-Za-z0-9_-]+)"', page.read_text(encoding="utf-8")).group(1)
+                    end = time.monotonic() + 10
                     while True:
                         try:
                             status, _, body = req("/")
@@ -110,16 +122,21 @@ class DesktopLaunchTests(unittest.TestCase):
                     self.assertEqual(req("/shutdown", {"csrf": "wrong"}, cookie)[0], 403)
                     self.assertEqual(req("/shutdown", {"csrf": csrf}, cookie, origin=False)[0], 403)
                     self.assertIn(b'action="/shutdown"', req("/", cookie=cookie)[2])
-                    self.assertNotIn(code, out.getvalue())
+                    self.assertEqual(req("/shutdown", {"csrf": csrf}, cookie)[0], 200)
+                    self.assertEqual(child.wait(timeout=20), 0)
+                    self.assertNotIn(code, logfile.read_text(encoding="utf-8", errors="replace"))
+                    self.assertFalse(page.exists())
+                    self.assertTrue(path.exists())
                 finally:
-                    # Only a valid authenticated action may shut down the test server.
-                    if "cookie" in locals():
-                        self.assertEqual(req("/shutdown", {"csrf": csrf}, cookie)[0], 200)
-                        thread.join(8)
-                self.assertFalse(thread.is_alive())
-                self.assertFalse(errors, errors)
-                self.assertFalse(page.exists())
-                self.assertTrue(path.exists())
+                    # Always reap a failed disposable test process; never stop
+                    # a real user process or leave a live server with no mock.
+                    if child.poll() is None:
+                        child.terminate()
+                        try:
+                            child.wait(timeout=10)
+                        except subprocess.TimeoutExpired:
+                            child.kill()
+                            child.wait(timeout=10)
 
     def test_normal_no_browser_console_and_windowed_modes(self):
         with tempfile.TemporaryDirectory() as root:
