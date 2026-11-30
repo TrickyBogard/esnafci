@@ -196,6 +196,24 @@ def validate_finished_metadata(path):
             raise RuntimeError("Unexpected explicit D-Bus policy: " + section)
 
 
+def wait_for_smoke_exit(child):
+    # The sandbox's own bounded timeout sends SIGINT, letting the launcher and
+    # flatpak-builder release the build mounts normally. Do not kill the
+    # complete builder process group during a successful smoke test.
+    try:
+        result = child.wait(timeout=55)
+    except subprocess.TimeoutExpired:
+        os.killpg(child.pid, signal.SIGTERM)
+        try:
+            child.wait(timeout=8)
+        except subprocess.TimeoutExpired:
+            os.killpg(child.pid, signal.SIGKILL)
+            child.wait(timeout=5)
+        raise RuntimeError("Flatpak smoke sandbox did not close within its timeout")
+    if result not in (0, 124, 130):
+        raise RuntimeError(f"Unexpected Flatpak smoke exit: {result}")
+
+
 def smoke_host_loopback(builder, builddir, manifest, work):
     """Test host-browser reachability into build sandbox without installing app."""
     with socket.socket() as probe:
@@ -203,7 +221,7 @@ def smoke_host_loopback(builder, builddir, manifest, work):
         port = probe.getsockname()[1]
     command = builder + ["--run", str(builddir), str(manifest), "sh", "-c",
                          'export XDG_DATA_HOME="$(mktemp -d)" || exit 1; '
-                         'exec timeout 45 /app/bin/esnafci "$@"',
+                         'exec timeout --signal=INT --kill-after=5 35 /app/bin/esnafci "$@"',
                          "esnafci-smoke", "--demo", "--no-browser", "--port", str(port)]
     logpath = work / "flatpak-smoke.log"
     with logpath.open("w+b") as log:
@@ -232,17 +250,13 @@ def smoke_host_loopback(builder, builddir, manifest, work):
                         raise RuntimeError(f"Flatpak sandbox HTTP failure: {path}")
                 finally:
                     conn.close()
-            print("FLATPAK_BUILD_SANDBOX_HOST_LOOPBACK=PASS", flush=True)
         finally:
-            if child.poll() is None:
-                os.killpg(child.pid, signal.SIGTERM)
-                try:
-                    child.wait(timeout=8)
-                except subprocess.TimeoutExpired:
-                    os.killpg(child.pid, signal.SIGKILL)
-                    child.wait(timeout=5)
-            log.seek(0)
-            print(log.read().decode("utf-8", errors="replace"))
+            try:
+                wait_for_smoke_exit(child)
+            finally:
+                log.seek(0)
+                print(log.read().decode("utf-8", errors="replace"))
+    print("FLATPAK_BUILD_SANDBOX_HOST_LOOPBACK=PASS; SANDBOX_EXIT=PASS", flush=True)
 
 
 def build(work, scope, commits):
@@ -256,7 +270,7 @@ def build(work, scope, commits):
     builder = ["flatpak-builder", scope, "--arch=" + ARCH, "--default-branch=stable"]
     builddir = work / "build"
     repo = work / "repo"
-    subprocess.run(builder + ["--disable-download", "--disable-updates",
+    subprocess.run(builder + ["--disable-rofiles-fuse", "--disable-download", "--disable-updates",
                    "--repo=" + str(repo), str(builddir), str(manifest)], check=True, cwd=work)
     validate_finished_metadata(builddir / "metadata")
     runtime = builddir / "files/share/esnafci"
@@ -309,6 +323,7 @@ def main():
     # only to the SDK for wheel download, then remove it on normal exit.
     with tempfile.TemporaryDirectory(prefix="flatpak-build-", dir=out) as tmp:
         build(Path(tmp), scope, commits)
+    print("FLATPAK_TEMP_CLEANUP=PASS")
 
 
 if __name__ == "__main__":

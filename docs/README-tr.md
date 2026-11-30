@@ -4,9 +4,13 @@ Türkiye'de başlayan ücretsiz ve açık kaynaklı bağımsız proje. Yeni mark
 
 v0.22.1-rc3, evrensel kanal profili, dosya eşleştirme sihirbazı, güvenli yükleme şablonu dışa aktarımı ve RC2 özelliklerini koruyan açık kaynak yayın adayıdır. Ücretli özellik, abonelik, hesap zorunluluğu, izleyici veya reklam ağı yok. Masaüstünde ve eklentide 30 dil desteği vardır (Türkçe ana kaynak, İngilizce temel sözlük ve 28 dil için yardımcı masaüstü çevirileri — ana dili konuşan insan incelemesi ve etkileşimli RTL erişilebilirlik kontrolü beklenmektedir). Dinamik hata istisnaları ve örnek veri kayıtlarının bir kısmı Türkçe/İngilizce kalabilir. Canlı API doğrulanmadı; mağazaya yazma ve canlı tarayıcı otomasyonu kapalıdır. Makro, formül, harici bağlantı, gömülü nesne, pivot/çizim içeren XLSX şablonları ve 3 ondalıklı para birimleri (ör. BHD, KWD) desteklenmez ve açıkça reddedilir.
 
+**Canlı pazaryeri durumu: TEST EDİLMEDİ / DOĞRULANMADI.** Gerçek satıcı hesaplarına ve gerekli erişim bilgilerine ulaşamadığımız için hiçbir canlı pazaryeri API veya gerçek mağaza uçtan uca testi tamamlanmadı. Altı pazaryeri hedefi için yalnızca sentetik verilerle çevrimdışı otomatik test yapılmıştır.
+
 ## Proje durumu
 
 Esnafci bağımsız bir açık kaynak yazılım projesidir. Herhangi bir pazaryerinin resmî entegratörü, iş ortağı veya onaylı ürünü değildir. Pazaryeri adları yalnızca uyumluluk hedeflerini belirtmek için kullanılır; bağlılık veya onay iddiası yoktur. Canlı bağlantılar ve üretim kullanımı doğrulanmadan üretime hazır olduğu ileri sürülmez.
+
+**Gerçekte test edilenler:** Trendyol, Hepsiburada, Amazon Türkiye ve ÇiçekSepeti için sentetik API yanıtlarıyla ürün/sipariş okuma; Pazarama ve GetirÇarşı için sentetik yerel dosya köprüleri. 12 kaynak/hedef kombinasyonu otomatik ve çevrimdışı kontrol edilmiştir. Bu, gerçek mağaza hesabı veya canlı API testi değildir.
 
 **Çıkış noktası:** Proje, çevrimiçi satış yapan yakınımıza yardımcı olmak için yapay zekâ desteğiyle geliştirilmiş küçük bir kişisel araçtan doğdu. Geliştirici pazaryeri satıcısı veya profesyonel hizmet sağlayıcısı değildir. Yazılım ücretsiz ve açık kaynak olarak paylaşılır; profesyonel satıcı desteği ya da resmî entegrasyon vaadi vermez.
 

@@ -6,12 +6,16 @@
 > v0.22.1-rc3 — Global channel & file workspace candidate, not a production-ready marketplace integrator.
 > **Private review only:** Esnafci is the new maintainer-approved Turkish-origin name; formal trademark clearance is pending. Do not publish or distribute yet. Existing local data directories and file-format identifiers retain the historical namespace for compatibility.
 > No Esnafci accounts, subscriptions, paywalls, tracking or marketplace write calls.
+>
+> **Live marketplace status: NOT TESTED / UNVERIFIED.** We have not had access to real seller accounts and the necessary credentials for live integration tests. No real marketplace API or seller-account test has been completed. Offline tests cover six marketplace targets using synthetic data only. This is not a production integration or a marketplace endorsement.
 
 Manage your local product catalog, costs, indicative contribution, images, imported finance records, and safe offline simulations.
 
 ## Project status
 
 Esnafci is an independent community software project. It is not an official integration, marketplace partner, accounting product or promise of production readiness. Marketplace names are used only to identify compatibility targets; no affiliation or endorsement is claimed. Feedback and real seller workflows are welcome.
+
+**What has actually been tested:** automated offline product/order reads using synthetic API responses for Trendyol, Hepsiburada, Amazon Türkiye and ÇiçekSepeti; synthetic local-file bridges for Pazarama and GetirÇarşı. The checks cover 12 resource/target combinations, not real stores or API endpoints. Production access, authentication with real credentials and live end-to-end workflows are unverified. The application is not intended to replace a proven production integration or accounting system.
 
 **Origin / Köken:** This began as a small utility built with AI assistance for a personal need helping someone close to the maintainer with online selling. The maintainer is not a marketplace seller or service provider. It is shared free as a practical open-source tool, not as a promise of professional seller support or official marketplace integration.
 
@@ -92,8 +96,9 @@ Requires Python, Pillow, openpyxl and defusedxml already available on the host. 
   native x86_64 Mint build, extraction, demo and migration checks passed; direct FUSE
   launch, supported-distribution and bundled-license review pending.
 - Flatpak: private x86_64 build recipe for Freedesktop 25.08, offline hash-locked
-  dependency installation and a separate sandboxed data directory. Real build and
-  target installation pending; see [release build instructions](docs/RELEASE.md).
+  dependency installation and a separate sandboxed data directory. Local bundle build,
+  host-loopback and import/commit checks passed; temporary cache cleanup and installed
+  target verification remain pending; see [release build instructions](docs/RELEASE.md).
 - Source and portable tar.gz remain available. No public distribution is authorized
   until release gates are satisfied.
 

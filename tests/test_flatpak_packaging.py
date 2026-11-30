@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packaging"))
@@ -74,3 +75,14 @@ class FlatpakRecipeTests(unittest.TestCase):
                 meta.write_text(base + addition, encoding="utf-8")
                 with self.assertRaises(RuntimeError):
                     fp.validate_finished_metadata(meta)
+
+    def test_smoke_exit_waits_without_terminating_builder(self):
+        child = Mock()
+        for status in (0, 124, 130):
+            child.wait.return_value = status
+            with patch.object(fp.os, "killpg", create=True) as kill:
+                fp.wait_for_smoke_exit(child)
+                kill.assert_not_called()
+        child.wait.return_value = 1
+        with self.assertRaises(RuntimeError):
+            fp.wait_for_smoke_exit(child)
