@@ -7,6 +7,7 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import secrets
+import sys
 from http.cookies import SimpleCookie, CookieError
 from urllib.parse import parse_qs, parse_qsl, urlsplit, urlencode
 import core

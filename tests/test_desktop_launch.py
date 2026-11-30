@@ -115,6 +115,26 @@ class DesktopLaunchTests(unittest.TestCase):
                 self.assertFalse(page.exists())
                 self.assertTrue(path.exists())
 
+    def test_normal_no_browser_console_and_windowed_modes(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "catalog.sqlite3"
+            core.init(path)
+            for windowed in (False, True):
+                with self.subTest(windowed=windowed):
+                    output = None if windowed else io.StringIO()
+                    with (patch.object(app, "HTTPServer") as server,
+                          patch.object(host_browser, "open_access_page") as browser,
+                          patch.object(desktop_launch, "access_page", wraps=desktop_launch.access_page) as welcome,
+                          contextlib.redirect_stdout(output)):
+                        app.serve(path, 8766, False, open_browser=False, desktop=True)
+                    browser.assert_not_called()
+                    server.return_value.serve_forever.assert_called_once_with()
+                    server.return_value.server_close.assert_called_once_with()
+                    self.assertEqual(welcome.call_count, int(windowed))
+                    if not windowed:
+                        self.assertIn("Yerel giriş kodu", output.getvalue())
+                    self.assertFalse(list(Path(root).glob("launch-*/Esnafci.html")))
+
     def test_no_terminal_packaging_recipe(self):
         root = Path(__file__).resolve().parents[1]
         self.assertIn("Terminal=false", (root/"packaging/esnafci.desktop").read_text(encoding="utf-8"))
