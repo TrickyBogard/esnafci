@@ -1,0 +1,45 @@
+Commerce Hub v0.22.1-rc3 — validation record
+
+## Historical RC3-R1 baseline (2026-11-29)
+This result belongs to the earlier RC3-R1 source snapshot, not to the current hardening branch:
+- Python: 453 collected; 451 passed, 2 explicitly allowed OS skips, 0 unexpected skips, failures or errors.
+- JavaScript: 28/28 passed; six offline fixture adapters: 12/12 passed.
+- Linux DEB, portable, user-local install, permissions, migration/no-overwrite, local auth and smoke checks: PASS.
+- Three extension ZIPs and all Linux distribution checksums: PASS.
+- Chromium and Firefox real runtime: PASS (30 locales, theme, bulk, desktop, RTL).
+- Dependency audit reported no known vulnerabilities at test time; not an independent security audit.
+- External marketplace network attempts during regression: 0. Live APIs: NOT VERIFIED.
+- Windows/macOS native builds: NOT RUN in that Linux run. Brave/Opera/Edge direct runtime and store approval: NOT RUN.
+- Canonical local validation report SHA256: 18e49bc1139b8cdc5a148a967940a38647f19dc9436b32e616b0164befd56286
+
+## Current privacy-legal-hardening branch — local review snapshot (2026-11-30)
+Review environment:
+- OS: Linux x86_64 container.
+- Python: 3.13.5 (the branch's native CI candidate is Python 3.14.10).
+- Pillow: 12.3.0 (required pin is 13.0.0); openpyxl 3.1.5, et-xmlfile 2.0.0, defusedxml 0.7.1.
+- Node.js: 22.16.0.
+- Playwright package exists, but Chromium and Firefox browser executables are absent in this review environment.
+- pip-audit and PyInstaller are not installed in this review environment.
+
+### Results
+- `test_all.py`: 460 Python tests; FAIL=0, ERRORS=0, SKIPPED=2; both skips are explicitly allowed OS skips; UNEXPECTED_SKIPS=0.
+- JavaScript: 28/28 passed.
+- Six offline channel fixture checks: 12/12 passed (synthetic/file-bridge only).
+- External network attempts during regression: 0. Live marketplace API: NOT VERIFIED.
+- Linux DEB, portable tar.gz and Chromium/Firefox/Opera extension ZIPs: built successfully.
+- Distribution SHA256 checks: PASS.
+- `verify_linux.py --packages-only`, run as an unprivileged user: PASS. Includes demo HTTP smoke, normal-mode local authentication, migration/no-overwrite, original database unchanged, POSIX permissions, portable user-local installation and version-refusal checks.
+- Privacy, terms, security and third-party notice documents were verified inside the DEB payload and all three extension ZIPs. Windows/macOS build recipes now include these policy documents.
+- Native Pillow license lookup test: PASS against the installed Pillow 12.3.0 wheel layout; the required Pillow 13.0.0 wheel has not yet been tested here.
+- Python syntax compilation: PASS.
+
+### Not run / not verified
+- Exact pinned runtime validation: NOT RUN. This environment uses Python 3.13.5 and Pillow 12.3.0, not the branch candidate Python 3.14.10 and Pillow 13.0.0.
+- pip-audit vulnerability scan and CycloneDX SBOM generation: NOT RUN (pip-audit unavailable here). No current-branch "no known vulnerabilities" claim is made.
+- Real Chromium/Firefox extension runtime: NOT RUN in this review container (browser executables unavailable). Re-run on the maintainer's Linux Mint environment with its installed Playwright browsers.
+- Windows native EXE and macOS arm64/x86_64 builds: NOT RUN.
+- Code signing, notarization, browser-store approval, live marketplace API access and marketplace write operations: NOT RUN / NOT VERIFIED.
+- GitHub Actions has not been dispatched; no paid service or runner charge was initiated.
+- No merge, public repository visibility change, GitHub release or store submission has occurred.
+
+This record is an honest local review snapshot, not a release approval, legal opinion, security certification, full SBOM/license audit, or proof of production marketplace integration. The trademark/name clearance and native platform gates remain blocking.

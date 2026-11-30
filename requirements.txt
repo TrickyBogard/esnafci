@@ -1,0 +1,5 @@
+# XLSX import (protected XML parser) and local product image editing.
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+defusedxml==0.7.1
+Pillow==13.0.0

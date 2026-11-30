@@ -1,0 +1,20 @@
+Commerce Hub v0.21.0-beta.2 — XLSX security hardening candidate
+BASELINE: v0.21.0-beta.1 operator reported 418 Python + 28 JS, 12/12 synthetic fixtures, Linux packages and real Chromium PASS.
+The baseline test record is preserved separately; results are not attributed to this candidate.
+
+Candidate local results:
+- New XLSX protection tests: 2 passed, 4 skipped (real defusedxml unavailable in this environment).
+- Prior v0.21 focused regression: 6/6 passed.
+- JavaScript regression: 28/28 passed.
+- Linux package-only verification: PASS, including checksum checks, demo HTTP, authentication, non-overwriting migration, POSIX permissions and user-local install.
+- Three extension archives byte-identical to baseline.
+- Debian package explicitly depends on python3-defusedxml; portable and Windows build recipes updated.
+- Real defusedxml could not be installed in this environment. Positive XLSX and XML entity rejection with the actual dependency: NOT VERIFIED.
+- Full Python suite and real browser runtime on beta2: NOT RUN. Windows binary: NOT BUILT.
+- Live API: NOT VERIFIED. No independent security audit.
+
+Operator acceptance: with openpyxl, defusedxml, Pillow, Node and existing Playwright environment, run
+python verify_linux.py --browser
+Expected: 424 Python tests (418 retained + 6 new), no skips, 28 JS tests, 12 synthetic fixture checks,
+Linux package verification and real Chromium verification. Report actual output, not expected values.
+PACKAGED_HARDENING_SOURCE_MATCH=PASS

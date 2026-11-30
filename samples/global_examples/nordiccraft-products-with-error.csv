@@ -1,0 +1,4 @@
+Artikelnr;Titel;EAN;Einkaufspreis;Bestand;Marke;Kategorie;ShopID;Verkaufspreis;Provision
+NC-001;Müller Keramik Becher Ø10;0049123456789;12,50;15;NordicHome;Küche;NC-SH-101;24,90;3,74
+NC-002;Birke Schneidebrett Groß;0049987654321;INVALID_COST;8;NordicHome;Küche;NC-SH-102;39,90;5,99
+NC-003;Leinen Tischläufer Weiß;0049111222333;1.050,00;3;NordicHome;Textil;NC-SH-103;1.299,50;194,93

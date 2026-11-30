@@ -1,0 +1,47 @@
+{
+  "numberOfResults": 2,
+  "items": [
+    {
+      "sku": "DEMO-AM-001",
+      "summaries": [
+        {
+          "marketplaceId": "A33AVAJ2PDY3EV",
+          "asin": "B0DEMO0001",
+          "itemName": "Örnek kupa"
+        }
+      ],
+      "offers": [
+        {
+          "marketplaceId": "A33AVAJ2PDY3EV",
+          "offerType": "B2C",
+          "price": {
+            "currencyCode": "TRY",
+            "amount": "149.95"
+          }
+        }
+      ],
+      "fulfillmentAvailability": [
+        {
+          "fulfillmentChannelCode": "DEFAULT",
+          "quantity": 7
+        }
+      ]
+    },
+    {
+      "sku": "DEMO-AM-002",
+      "summaries": [
+        {
+          "marketplaceId": "A33AVAJ2PDY3EV",
+          "asin": "B0DEMO0002",
+          "itemName": "Örnek defter"
+        }
+      ],
+      "fulfillmentAvailability": [
+        {
+          "fulfillmentChannelCode": "AMAZON_EU",
+          "quantity": 20
+        }
+      ]
+    }
+  ]
+}

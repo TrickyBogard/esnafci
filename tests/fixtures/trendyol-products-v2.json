@@ -1,0 +1,33 @@
+{
+  "totalElements": 1,
+  "totalPages": 1,
+  "page": 0,
+  "size": 100,
+  "nextPageToken": null,
+  "content": [
+    {
+      "contentId": 900001,
+      "title": "Sentetik V2 ürün",
+      "variants": [
+        {
+          "variantId": 900011,
+          "barcode": "SYNTHETIC-001",
+          "stockCode": "TEST-SKU-001",
+          "stock": {
+            "quantity": 7
+          },
+          "price": {
+            "salePrice": 125.5
+          }
+        },
+        {
+          "variantId": 900012,
+          "barcode": "SYNTHETIC-002",
+          "stockCode": "TEST-SKU-002",
+          "stock": {},
+          "price": {}
+        }
+      ]
+    }
+  ]
+}

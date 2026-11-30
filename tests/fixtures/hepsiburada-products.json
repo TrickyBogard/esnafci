@@ -1,0 +1,8 @@
+{
+  "success": true, "code": 0, "version": 1,
+  "totalElements": 2, "totalPages": 1, "number": 0, "numberOfElements": 2,
+  "data": [
+    {"merchant": "00000000-0000-0000-0000-000000000001", "hbSku": "HB-DEMO-001", "merchantSku": "DEMO-001", "productName": "Örnek kahve kupası", "productStatus": "MATCHED"},
+    {"merchant": "00000000-0000-0000-0000-000000000001", "hbSku": "HB-DEMO-002", "merchantSku": "DEMO-002", "productName": "Örnek şarj kablosu", "productStatus": "MATCHED"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "totalElements": 1,
+  "totalPages": 1,
+  "page": 0,
+  "size": 100,
+  "content": [
+    {
+      "id": 800001,
+      "orderNumber": "SYNTHETIC-ORDER-001",
+      "status": "Created",
+      "lines": [
+        {
+          "barcode": "SYNTHETIC-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}

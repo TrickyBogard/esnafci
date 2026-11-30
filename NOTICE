@@ -1,0 +1,17 @@
+Esnafci
+Copyright 2026 TrickyBogard
+
+The Esnafci project source is provided under the Apache License,
+Version 2.0. See LICENSE.
+
+Third-party runtime and build components are not relicensed under Apache-2.0.
+Their respective licenses and notices are preserved in THIRD_PARTY_NOTICES.md
+and the licenses/ directory. The current inventory is preliminary; final
+native binary bundles require an artifact-level SBOM and license review.
+
+Marketplace, retailer and platform names are used only to identify compatibility
+targets or user-selected destinations. They remain the property of their
+respective owners. Esnafci is independent and is not affiliated with,
+sponsored by, endorsed or certified by any marketplace.
+
+AI-MAM Core is a separate project and is not included in this repository.

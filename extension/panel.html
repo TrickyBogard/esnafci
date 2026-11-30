@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Esnafci</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header><div class="brand"><span class="logo">E</span><div><b>Esnafci</b><small data-i="subtitle">Yerel satış yardımcısı</small></div></div><div class="controls"><select id="language" title="Dil / Language" aria-label="Dil / Language"></select><button id="theme" title="Theme / Tema" aria-label="Theme / Tema">◐</button></div></header>
+<main>
+<div class="status"><span class="dot"></span><span data-i="offline">Çevrimdışı · Veri gönderilmez</span><span class="tag" data-i="free">ÜCRETSİZ</span></div>
+<nav aria-label="Tools"><button data-view="pricing" aria-pressed="true" data-i="pricing">Fiyat</button><button data-view="batch" aria-pressed="false" data-i="batch">Toplu</button><button data-view="help" aria-pressed="false" data-i="help">Yardım</button></nav>
+<section id="pricing">
+  <div class="intro"><span class="eyebrow" data-i="unit">BİRİM KATKI</span><h1 data-i="profit">Satışını hesapla</h1><p data-i="formula">İskonto brüt fiyat, komisyon iskonto sonrası tutar üzerinden hesaplanır.</p></div>
+  <form id="calc">
+    <div class="fields">
+      <label><span data-i="sale">Satış fiyatı</span><input name="price" inputmode="decimal" value="150" required></label>
+      <label><span data-i="cost">Ürün maliyeti</span><input name="cost" inputmode="decimal" value="65" required></label>
+      <label><span data-i="disc">İskonto (%)</span><input name="discount" inputmode="decimal" value="0" required></label>
+      <label><span data-i="comm">Komisyon (%)</span><input name="commission" inputmode="decimal" value="10" required></label>
+      <label><span data-i="shipping">Kargo</span><input name="shipping" inputmode="decimal" value="15" required></label>
+      <label><span data-i="other">Diğer gider</span><input name="other" inputmode="decimal" value="5" required></label>
+    </div>
+    <button class="primary" type="submit" data-i="calculate">Hesapla</button>
+  </form>
+  <div class="result" aria-live="polite"><small data-i="estimate">Tahmini birim katkı</small><output id="contribution">—</output><div class="minor"><span data-i="netSale">İskonto sonrası</span><b id="saleResult">—</b></div><div class="minor"><span data-i="commAmount">Komisyon tutarı</span><b id="commResult">—</b></div></div>
+  <div class="target"><label><span data-i="target">Hedef birim katkı</span><input id="target" inputmode="decimal" value="35"></label><button id="find" data-i="find">Gerekli fiyat</button><output id="targetResult" aria-live="polite">—</output></div>
+  <p id="calcError" class="error" role="alert"></p>
+  <p class="fine" data-i="disclaimer">Tüm tutarlar aynı para biriminde. Vergi, iade ve muhasebe kârı dahil değildir; komisyon oranını sen girersin.</p>
+</section>
+<section id="batch" hidden>
+  <div class="intro"><span class="eyebrow">TSV</span><h1 data-i="bulkTitle">Toplu hesaplama</h1><p data-i="bulkHelp">Excel'den şu sırada 7 sütun yapıştır: SKU, fiyat, maliyet, iskonto %, komisyon %, kargo, diğer. En fazla 1000 satır.</p></div>
+  <button id="example" data-i="example">Örnek doldur</button>
+  <label><span data-i="input">Satırlar</span><textarea id="bulkInput" rows="7" spellcheck="false"></textarea></label>
+  <button class="primary" id="bulkCalc" data-i="calculate">Hesapla</button>
+  <p id="bulkError" class="error" role="alert"></p>
+  <label><span data-i="output">Sonuç: SKU / fiyat / indirim / komisyon / katkı</span><textarea id="bulkOutput" rows="7" readonly></textarea></label>
+  <button id="download" data-i="download" disabled>TSV indir</button>
+</section>
+<section id="help" hidden>
+  <div class="intro"><span class="eyebrow">OPEN SOURCE</span><h1 data-i="helpTitle">Başlangıç rehberi</h1><p data-i="helpText">Ürün fiyatını ve maliyetlerini manuel gir, tahmini katkıyı hesapla. Toplu bölümünde Excel satırlarını hesaplayıp TSV indir. Mağazada otomatik işlem yapılmaz.</p></div>
+  <article><h2 data-i="desktop">Masaüstü uygulaması</h2><p data-i="desktopText">Katalog, görseller, finans, sipariş ve otomasyon simülasyonları için kurulu Esnafci'ı aç. Eklenti veri paylaşmaz; ayrı yerel hesap makinesidir.</p><a class="link" href="http://127.0.0.1:8766/" target="_blank" rel="noopener noreferrer" data-i="open">Yerel paneli aç ↗</a></article>
+  <article><h2>AI-MAM Core</h2><p data-i="project">Geliştiricinin diğer projesi: denetlenebilir yapay zekâ iş akışları.</p><a class="link" href="https://ai-mam-core.pages.dev" target="_blank" rel="noopener noreferrer" data-i="discover">Projeyi keşfet ↗</a></article>
+  <p class="fine" data-i="privacy">Zorunlu hesap, ağ isteği, izleyici veya pazaryeri izni yok. Yalnız tema ve dil tercihi tarayıcıda hatırlanır.</p>
+</section>
+</main><footer>v0.22.1-rc3 · Esnafci</footer>
+<script src="locales.js"></script><script src="math.js"></script><script src="panel.js"></script>
+</body></html>

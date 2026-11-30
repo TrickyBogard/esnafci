@@ -1,0 +1,167 @@
+name: Test and package
+on:
+  workflow_dispatch:
+    inputs:
+      include_windows:
+        description: 'Build and verify Windows'
+        required: false
+        type: boolean
+        default: true
+      include_macos:
+        description: 'Build and verify both macOS architectures'
+        required: false
+        type: boolean
+        default: true
+      include_linux:
+        description: 'Build and verify Linux with the new Python 3.14.10 candidate'
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
+jobs:
+  linux:
+    if: ${{ inputs.include_linux }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+      - name: Record Python native build runtime
+        run: python -c "import platform, sqlite3, ssl, sys, zlib; print('PYTHON=' + sys.version.replace(chr(10), ' ')); print('PLATFORM=' + platform.platform()); print('OPENSSL=' + ssl.OPENSSL_VERSION); print('SQLITE=' + sqlite3.sqlite_version); print('ZLIB=' + zlib.ZLIB_VERSION)"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt -r requirements-audit.txt
+      - run: python -c "from pathlib import Path; Path('dist').mkdir(exist_ok=True)"
+      - run: python -m pip_audit -r requirements.txt --format cyclonedx-json --output dist/python-runtime-sbom.json
+      - run: python test_all.py
+      - run: python packaging/build_deb.py
+      - run: python packaging/build_portable.py
+      - run: python packaging/build_extensions.py
+      - run: |
+          (cd dist && sha256sum *.deb *.tar.gz *.zip > SHA256SUMS)
+          python verify_linux.py --packages-only
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-and-extensions
+          retention-days: 1
+          path: |
+            dist/*.deb
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS
+            dist/*.json
+  windows:
+    if: ${{ inputs.include_windows }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+      - name: Record Python native build runtime
+        run: python -c "import platform, sqlite3, ssl, sys, zlib; print('PYTHON=' + sys.version.replace(chr(10), ' ')); print('PLATFORM=' + platform.platform()); print('OPENSSL=' + ssl.OPENSSL_VERSION); print('SQLITE=' + sqlite3.sqlite_version); print('ZLIB=' + zlib.ZLIB_VERSION)"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt -r requirements-native-build.txt -r requirements-audit.txt
+      - run: python -c "from pathlib import Path; Path('dist').mkdir(exist_ok=True)"
+      - run: python -m pip_audit -r requirements.txt --format cyclonedx-json --output dist/python-runtime-sbom.json
+      - run: python -m pip_audit -r requirements-native-build.txt --format cyclonedx-json --output dist/python-build-sbom.json
+      - run: python test_all.py
+      - run: python packaging/build_windows.py
+      - run: python packaging/smoke_desktop.py dist/Esnafci.exe
+      - run: python packaging/smoke_windows.py dist/Esnafci.exe --portable-only
+      - name: Record Windows checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path dist/*.exe,dist/Esnafci-Windows-portable.zip | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($_.Name)"
+          } | Set-Content dist/SHA256SUMS-windows.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-unsigned-candidate
+          retention-days: 1
+          path: |
+            dist/*.exe
+            dist/Esnafci-Windows-portable.zip
+            dist/SHA256SUMS-windows.txt
+            dist/*.json
+  macos:
+    if: ${{ inputs.include_macos }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+      - name: Record Python native build runtime
+        run: python -c "import platform, sqlite3, ssl, sys, zlib; print('PYTHON=' + sys.version.replace(chr(10), ' ')); print('PLATFORM=' + platform.platform()); print('OPENSSL=' + ssl.OPENSSL_VERSION); print('SQLITE=' + sqlite3.sqlite_version); print('ZLIB=' + zlib.ZLIB_VERSION)"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt -r requirements-native-build.txt -r requirements-audit.txt
+      - run: python -c "from pathlib import Path; Path('dist').mkdir(exist_ok=True)"
+      - run: python -m pip_audit -r requirements.txt --format cyclonedx-json --output dist/python-runtime-sbom.json
+      - run: python -m pip_audit -r requirements-native-build.txt --format cyclonedx-json --output dist/python-build-sbom.json
+      - run: python test_all.py
+      - run: python packaging/build_macos.py
+      - run: plutil -lint dist/Esnafci.app/Contents/Info.plist
+      - name: Smoke-test the actual extracted app archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/zip-smoke
+          ditto -x -k dist/esnafci-macos-*.zip dist/zip-smoke
+          plutil -lint dist/zip-smoke/Esnafci.app/Contents/Info.plist
+          python packaging/smoke_desktop.py dist/zip-smoke/Esnafci.app/Contents/MacOS/Esnafci
+          python packaging/smoke_migration.py dist/zip-smoke/Esnafci.app/Contents/MacOS/Esnafci
+      - name: Verify the DMG contains the app bundle, when produced
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          images=(dist/esnafci-macos-*.dmg)
+          if [ "${#images[@]}" -eq 0 ]; then
+            echo "DMG=NOT_CREATED; ZIP remains the verified candidate"
+          else
+            [ "${#images[@]}" -eq 1 ]
+            mount_dir=$(mktemp -d)
+            hdiutil attach -readonly -nobrowse -mountpoint "$mount_dir" "${images[0]}"
+            trap 'hdiutil detach "$mount_dir"; rmdir "$mount_dir"' EXIT
+            test -x "$mount_dir/Esnafci.app/Contents/MacOS/Esnafci"
+            plutil -lint "$mount_dir/Esnafci.app/Contents/Info.plist"
+            echo "DMG_BUNDLE=PASS"
+          fi
+      - run: |
+          cd dist
+          shasum -a 256 *.zip > SHA256SUMS-macos-${{ matrix.arch }}.txt
+          for image in *.dmg; do
+            if [ -f "$image" ]; then shasum -a 256 "$image" >> SHA256SUMS-macos-${{ matrix.arch }}.txt; fi
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-${{ matrix.arch }}-unsigned-candidate
+          retention-days: 1
+          path: |
+            dist/esnafci-macos-*.zip
+            dist/esnafci-macos-*.dmg
+            dist/SHA256SUMS-macos-*.txt
+            dist/*.json

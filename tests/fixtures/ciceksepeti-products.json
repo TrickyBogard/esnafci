@@ -1,0 +1,22 @@
+{
+  "totalCount": 2,
+  "products": [
+    {
+      "productCode": "kc-demo-001",
+      "productName": "Örnek kupa",
+      "stockCode": "DEMO-CS-001",
+      "isUseStockQuantity": true,
+      "StockQuantity": 4,
+      "salesPrice": 139,
+      "barcode": "0000000000011"
+    },
+    {
+      "productCode": "kc-demo-002",
+      "productName": "Örnek defter",
+      "stockCode": "DEMO-CS-002",
+      "isUseStockQuantity": false,
+      "stock": 0,
+      "salesPrice": 129
+    }
+  ]
+}

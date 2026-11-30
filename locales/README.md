@@ -1,0 +1,2 @@
+# Localization
+Canonical translation source is catalog.tsv. Every row contains the exact same ordered keys. Run python3 packaging/build_locales.py after editing. No translations are fetched from the network. This beta uses assisted translations; native speaker corrections welcome. Extension strings are complete; desktop navigation is localized while its detailed screens/forms remain Turkish. Field names, data identifiers and exported TSV column names stay stable.

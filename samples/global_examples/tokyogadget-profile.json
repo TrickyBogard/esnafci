@@ -1,0 +1,117 @@
+{
+  "format": "commerce-hub-channel-profile-v1",
+  "profile_version": 1,
+  "channel_slug": "tokyogadget-jp",
+  "channel_name": "TokyoGadget JP",
+  "description": "Synthetic unlisted Japan marketplace profile (JPY zero-decimal, shift_jis TSV, YYYY/MM/DD, JSON orders).",
+  "panel_url": null,
+  "panel_url_source": "none",
+  "connection_method": "file_transfer",
+  "connection_state": "synthetic_example",
+  "verified_live": false,
+  "currency": "JPY",
+  "price_display": "zero_decimals",
+  "file_format": "tsv",
+  "date_format": "YYYY/MM/DD",
+  "encoding": "shift_jis",
+  "delimiter": "\t",
+  "decimal_separator": ".",
+  "thousands_separator": "",
+  "sheet_name": "",
+  "header_row": 1,
+  "data_start_row": 2,
+  "import_mappings": {
+    "products": {
+      "fields": {
+        "sku": "商品コード",
+        "name": "商品名",
+        "barcode": "JANコード",
+        "cost": "原価",
+        "stock": "在庫数",
+        "channel_sku": "出品ID",
+        "price": "販売価格",
+        "commission": "手数料"
+      },
+      "constants": {
+        "currency": "JPY"
+      },
+      "lookups": {},
+      "concats": {},
+      "validations": {}
+    },
+    "finance_transactions": {
+      "fields": {
+        "event_id": "明細ID",
+        "event_date": "計上日",
+        "order_id": "注文番号",
+        "payout_id": "入金ID",
+        "amount": "金額"
+      },
+      "constants": {
+        "channel": "TokyoGadget JP",
+        "currency": "JPY"
+      },
+      "lookups": {
+        "kind": {
+          "source": "種別",
+          "map": {
+            "売上": "SALE_CREDIT",
+            "手数料": "COMMISSION"
+          }
+        }
+      },
+      "concats": {},
+      "validations": {}
+    }
+  },
+  "export_templates": {
+    "default": {
+      "output_format": "tsv",
+      "sheet_name": "",
+      "header_row": 1,
+      "data_start_row": 2,
+      "columns": [
+        {
+          "target": "SKU",
+          "source": "sku",
+          "constant": ""
+        },
+        {
+          "target": "Title",
+          "source": "name",
+          "constant": ""
+        },
+        {
+          "target": "JAN",
+          "source": "barcode",
+          "constant": ""
+        },
+        {
+          "target": "Currency",
+          "source": "currency",
+          "constant": ""
+        },
+        {
+          "target": "PriceJPY",
+          "source": "price",
+          "constant": ""
+        },
+        {
+          "target": "Stock",
+          "source": "stock",
+          "constant": ""
+        }
+      ],
+      "required_fields": [
+        "sku",
+        "name",
+        "price"
+      ],
+      "max_lengths": {
+        "name": 160
+      },
+      "image_url_prefix": "",
+      "require_image_url": false
+    }
+  }
+}

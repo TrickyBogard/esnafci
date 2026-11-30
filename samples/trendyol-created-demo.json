@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "shipmentPackageId": 900000001,
+      "orderNumber": "DEMO-TR-001",
+      "status": "Created",
+      "lines": [
+        {
+          "barcode": "0000000000001",
+          "quantity": 2
+        },
+        {
+          "barcode": "0000000000002",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

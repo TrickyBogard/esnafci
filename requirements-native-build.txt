@@ -1,0 +1,2 @@
+# Native Windows/macOS frozen application build tool.
+PyInstaller==6.22.3

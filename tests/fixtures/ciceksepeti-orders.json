@@ -1,0 +1,26 @@
+{
+  "orderListCount": 2,
+  "supplierOrderListWithBranch": [
+    {
+      "orderId": 900001,
+      "orderItemId": 900011,
+      "barcode": "0000000000011",
+      "orderProductStatus": "Yeni",
+      "orderItemStatusId": 1,
+      "productCode": "kc-demo-001",
+      "code": "DEMO-CS-001",
+      "quantity": 2,
+      "quantityUnit": "Ad"
+    },
+    {
+      "orderId": 900001,
+      "orderItemId": 900012,
+      "orderProductStatus": "Hazırlanıyor",
+      "orderItemStatusId": 2,
+      "productCode": "kc-demo-002",
+      "code": "DEMO-CS-002",
+      "quantity": 1,
+      "quantityUnit": "Ad"
+    }
+  ]
+}

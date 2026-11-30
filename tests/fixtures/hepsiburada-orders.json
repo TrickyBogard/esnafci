@@ -1,0 +1,7 @@
+{
+  "totalCount": 2, "limit": 100, "offset": 0, "pageCount": 1,
+  "items": [
+    {"id": "HB-DEMO-LINE-1", "orderNumber": "HB-DEMO-ORDER-1", "sku": "HB-DEMO-001", "merchantSku": "DEMO-001", "quantity": 2, "status": "Open", "merchantId": "00000000-0000-0000-0000-000000000001"},
+    {"id": "HB-DEMO-LINE-2", "orderNumber": "HB-DEMO-ORDER-1", "sku": "HB-DEMO-002", "merchantSku": "DEMO-002", "quantity": 1, "status": "Open", "merchantId": "00000000-0000-0000-0000-000000000001"}
+  ]
+}

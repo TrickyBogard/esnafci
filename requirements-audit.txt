@@ -1,0 +1,2 @@
+# Development-only dependency vulnerability scanner; not shipped in application packages.
+pip-audit==2.10.1

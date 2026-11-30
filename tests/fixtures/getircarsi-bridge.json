@@ -1,0 +1,40 @@
+{
+  "format": "commerce-hub-read-v1",
+  "channel": "GetirÇarşı",
+  "products": [
+    {
+      "external_id": "GC-DEMO-P1",
+      "title": "Örnek kupa",
+      "sku": "DEMO-GC-001",
+      "barcode": "0000000000021",
+      "stock": 5,
+      "sale_price": "125.50",
+      "currency": "TRY"
+    },
+    {
+      "external_id": "GC-DEMO-P2",
+      "title": "Örnek defter",
+      "sku": "DEMO-GC-002",
+      "barcode": null,
+      "stock": null,
+      "sale_price": null,
+      "currency": null
+    }
+  ],
+  "orders": [
+    {
+      "external_id": "GC-DEMO-O1",
+      "order_number": "GC-DEMO-O1",
+      "status": "DEMO",
+      "record_kind": "order",
+      "lines": [
+        {
+          "sku": "DEMO-GC-001",
+          "quantity": 1,
+          "external_product_id": "GC-DEMO-P1",
+          "external_line_id": "GC-DEMO-L1"
+        }
+      ]
+    }
+  ]
+}

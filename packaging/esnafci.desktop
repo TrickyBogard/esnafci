@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Esnafci
+Comment=Free local-first e-commerce toolkit
+Comment[tr]=Ücretsiz yerel e-ticaret merkezi
+Exec=esnafci
+Icon=esnafci
+Terminal=true
+Type=Application
+Categories=Office;Finance;
+StartupNotify=false

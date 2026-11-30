@@ -1,0 +1,87 @@
+===== ALTI KANAL / OFFLINE =====
+Trendyol         products  PASS  synthetic-offline
+Trendyol         orders    PASS  synthetic-offline
+Hepsiburada      products  PASS  synthetic-offline
+Hepsiburada      orders    PASS  synthetic-offline
+Amazon           products  PASS  synthetic-offline
+Amazon           orders    PASS  synthetic-offline
+Çiçeksepeti      products  PASS  synthetic-offline
+Çiçeksepeti      orders    PASS  synthetic-offline
+Pazarama         products  PASS  synthetic-file-bridge
+Pazarama         orders    PASS  synthetic-file-bridge
+GetirÇarşı       products  PASS  synthetic-file-bridge
+GetirÇarşı       orders    PASS  synthetic-file-bridge
+Örnek okuma: 12/12
+===== TÜM REGRESYON TESTLERİ =====
+..................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 418 tests in 43.563s
+
+OK
+===== YEREL JAVASCRIPT BİRİM TESTLERİ =====
+✔ exact contribution with fixed costs (3.139264ms)
+✔ decimal comma and half-up rounding (0.610359ms)
+✔ reject invalid and oversized amounts, scientific notation, negatives, percentages (0.725216ms)
+✔ discount precedes commission (0.451032ms)
+✔ negative contribution visible (0.352037ms)
+✔ minimum price reaches target and previous cent fails (0.621191ms)
+✔ unreachable target commission 100 percent (0.23863ms)
+✔ target calculation maximum exact, high currency values (0.416957ms)
+✔ bulk accepts header and local decimals (0.749785ms)
+✔ bulk rejects malformed, duplicate, formula SKU and excessive rows (3.042246ms)
+✔ binary search exactness over varied rates (2.512312ms)
+✔ all 30 catalogs cover all static UI and runtime messages (33.133909ms)
+✔ localized decimal digits are exact; grouping is not silently accepted (0.865629ms)
+✔ actual panel script sets every language, RTL, preserves selection and updates calculation (9.917578ms)
+✔ detect browser locale and stored preference wins, theme persists (3.921199ms)
+✔ localized invalid value and target error (1.447116ms)
+✔ Turkish command search and case folding (1.893917ms)
+✔ money values use bounded integer cents (0.250183ms)
+✔ stock values are bounded nonnegative integers (0.229824ms)
+✔ grid changes carry exact old values and reject invalid inputs (1.175623ms)
+✔ square centered crop preserves ratio without stretching (0.484171ms)
+✔ crop anchors select the requested side (0.28009ms)
+✔ padding retains whole source image (0.240432ms)
+✔ rotation, crop percentages, non-square output (0.320889ms)
+✔ custom and fixed ratios match server output geometry (0.329048ms)
+✔ invalid recipe and bounds fail closed (0.746887ms)
+✔ Excel/TSV paste validates the whole matrix and maps both columns (0.574183ms)
+✔ photo upload accepts files larger than the old limit but rejects new per-file and total limits (0.274602ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.414693
+JS_RESULT=PASS
+TESTS=418; FAIL=0; ERRORS=0; SKIPPED=0
+EXTERNAL_NETWORK_ATTEMPTS=0; LIVE_API_VERIFIED=NO; RESULT=PASS
+DISTRIBUTION_CHECKSUMS=PASS; EXTENSION_ZIPS=3/3
+DESKTOP_DEMO_HTTP_SMOKE=PASS
+Tarayıcı: http://127.0.0.1:42227
+DEMO: Geçici örnek veriler. Normal çıkışta silinir.
+Durdurmak için Ctrl+C. Canlı API bağlantısı yok.
+
+NORMAL_MODE_AUTH=PASS; MIGRATION_NO_OVERWRITE=PASS; ORIGINAL_UNCHANGED=PASS; POSIX_PERMISSIONS=PASS
+DESKTOP_DEMO_HTTP_SMOKE=PASS
+Tarayıcı: http://127.0.0.1:36295
+DEMO: Geçici örnek veriler. Normal çıkışta silinir.
+Durdurmak için Ctrl+C. Canlı API bağlantısı yok.
+
+Installed: /tmp/commerce-hub-verify-t7_nijb6/profile home/data/commerce-hub-portable-app/0.21.0-beta1
+Start: /tmp/commerce-hub-verify-t7_nijb6/profile home/.local/bin/commerce-hub-portable --demo
+Existing Commerce Hub database was not modified.
+DESKTOP_DEMO_HTTP_SMOKE=PASS
+Tarayıcı: http://127.0.0.1:36451
+DEMO: Geçici örnek veriler. Normal çıkışta silinir.
+Durdurmak için Ctrl+C. Canlı API bağlantısı yok.
+
+USER_LOCAL_INSTALL=PASS; EXISTING_VERSION_REFUSAL=PASS
+LINUX_PACKAGE_VERIFICATION=PASS; LIVE_API_VERIFIED=NO
+REAL_BROWSER_EXTENSION_RUNTIME=NOT_RUN; opt in with --browser
+
+===== OPTIONAL REAL BROWSER CHECK =====
+REAL_BROWSER=BLOCKED; REASON=BROWSER_LAUNCH_FAILED BrowserType.launch_persistent_context: Target page, context or browser has been closed
+BROWSER_EXIT=2

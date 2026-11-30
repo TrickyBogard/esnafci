@@ -1,0 +1,30 @@
+{
+  "format": "commerce-hub-read-v1",
+  "channel": "Özel kanal örneği",
+  "products": [
+    {
+      "external_id": "EXAMPLE-PRODUCT-001",
+      "title": "Şablon ürün",
+      "sku": "EXAMPLE-SKU",
+      "barcode": "0000000000001",
+      "stock": 4,
+      "sale_price": "125.50",
+      "currency": "TRY"
+    }
+  ],
+  "orders": [
+    {
+      "external_id": "EXAMPLE-ORDER-001",
+      "order_number": "EXAMPLE-ORDER-001",
+      "status": "EXAMPLE",
+      "record_kind": "order",
+      "lines": [
+        {
+          "external_product_id": "EXAMPLE-PRODUCT-001",
+          "sku": "EXAMPLE-SKU",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

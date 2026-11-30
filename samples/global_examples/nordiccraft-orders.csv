@@ -1,0 +1,3 @@
+BestellNr;PosNr;Datum;Artikelnr;Menge;Brutto;Rabatt;HistorischeKosten
+NC-ORD-9001;1;15.11.2026;NC-001;2;49,80;0,00;12,50
+NC-ORD-9002;1;16.11.2026;NC-002;1;39,90;0,00;

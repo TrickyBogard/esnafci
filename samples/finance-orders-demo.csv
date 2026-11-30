@@ -1,0 +1,5 @@
+channel,order_id,line_id,order_date,sku,quantity,currency,gross,seller_discount,unit_cost
+Trendyol,DEMO-TR-001,1,2026-11-20,DEMO-002,1,TRY,150.00,10.00,49.90
+Hepsiburada,DEMO-HB-001,1,2026-11-20,DEMO-003,2,TRY,100.00,0.00,25.75
+Amazon,DEMO-AM-001,1,2026-11-22,DEMO-001,1,TRY,120.00,0.00,
+Trendyol,DEMO-RETURN-001,1,2026-11-21,DEMO-003,1,TRY,90.00,0.00,25.75

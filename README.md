@@ -1,0 +1,100 @@
+# Esnafci / E-Ticaret Merkezi
+
+**Free, open-source, local-first e-commerce tools from Türkiye.**
+**Ücretsiz, açık kaynak, yerel öncelikli e-ticaret araçları.**
+
+> v0.22.1-rc3 — Global channel & file workspace candidate, not a production-ready marketplace integrator.
+> **Private review only:** Esnafci is the new maintainer-approved Turkish-origin name; formal trademark clearance is pending. Do not publish or distribute yet. Existing local data directories and file-format identifiers retain the historical namespace for compatibility.
+> No Esnafci accounts, subscriptions, paywalls, tracking or marketplace write calls.
+
+Manage your local product catalog, costs, indicative contribution, images, imported finance records, and safe offline simulations.
+
+## Project status
+
+Esnafci is an independent community software project. It is not an official integration, marketplace partner, accounting product or promise of production readiness. Marketplace names are used only to identify compatibility targets; no affiliation or endorsement is claimed. Feedback and real seller workflows are welcome.
+
+**Origin / Köken:** This began as a small utility built with AI assistance for a personal need helping someone close to the maintainer with online selling. The maintainer is not a marketplace seller or service provider. It is shared free as a practical open-source tool, not as a promise of professional seller support or official marketplace integration.
+
+[🇹🇷 Türkçe rehber](docs/README-tr.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md) · [Version history (TR)](docs/HISTORY-tr.md) · [Terms](TERMS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+Private release preparation: the last native CI run was on `main` commit `219fafe`, before the current privacy/legal branch. Both macOS architecture builds and smoke checks passed as unsigned candidates. Windows EXE launch/authentication/migration checks passed, but the job failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in CI. Linux was skipped in that run. The `privacy-legal-hardening` branch has not yet had a CI run; it now targets Python 3.14.10 and pins `et-xmlfile`, so all affected platform builds must be rerun before acceptance. No public release or store submission is authorized. See [test status](TEST-RESULTS.txt) and [release gates](docs/RELEASE.md).
+
+## What's available
+
+| Feature | Desktop | Browser extension |
+|---|---|---|
+| Catalog, inventory and Excel/CSV import | Local | — |
+| Product image editing and batch drafts | Local | — |
+| Unit contribution and pricing | Local | Independent calculator |
+| Bulk pricing / conditions | Local | Spreadsheet TSV calculation |
+| Minimum price for target contribution | Offline automation model | Local calculator |
+| Finance and settlement comparison | File import | — |
+| Order, inventory, pricing, publishing | Offline simulations | — |
+| Six marketplace fixture readers & 4-method connection registry | API credentials, official OAuth, user-controlled browser assistant (synthetic-verified), file transfer | — |
+| Real API, automatic writes, 24/7 sync | Not verified / automation disabled | Not available |
+| Light/dark | Yes | Yes |
+| UI languages | 30 UI locales (Turkish canonical, English base, 28 assisted overlays pending native review) | 30 complete UI locales (assisted translations) |
+
+The application has no paid tiers or subscription fees. Desktop and extension have different scopes. Technical input and image size limits protect the local process, not a paid quota. No API key is needed for the synthetic demo. External marketplace providers may impose their own access, approval, rate-limit or service fees; these are outside the project. Contribution is an indicative model, not accounting profit or official commission advice.
+
+## Quick start
+
+Linux Mint / Ubuntu:
+
+```sh
+sudo apt install ./dist/esnafci_0.22.1-rc3_all.deb
+esnafci --demo
+```
+
+For persistent mode, start Esnafci from the application menu or run `esnafci`. A terminal shows the ephemeral local access code; keep it open while working. The launcher opens your default browser at `http://127.0.0.1:8766`. Stop with Ctrl+C. Demo data is separate and temporary. No internet access is needed by the application in either ordinary UI mode.
+
+From source (Linux, Python 3.12 tested locally; the native CI candidate is moving to Python 3.14.10 and remains unverified until the next run):
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python desktop.py --demo
+python test_all.py
+```
+
+Existing `python3 app.py --demo --port 8766` and `upgrade.py` flows remain available. Installed persistent data moves to the per-user data directory **only when you explicitly migrate**. See the [migration guide](docs/README-tr.md).
+
+Windows & macOS: source includes native build recipes (`packaging/build_windows.py`, `packaging/smoke_windows.py`, `packaging/build_macos.py`) and native CI jobs (`windows-latest`, `macos-15`, `macos-15-intel`). The previous `main` run built and smoke-tested both macOS architectures successfully as unsigned candidates. Windows EXE launch, authentication and migration checks passed, but the job failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in the CI release path pending license clearance. The current privacy/legal branch has not yet been tested on these native runners. See [packaging](docs/RELEASE.md). Never disable security protections or OS Gatekeeper/SmartScreen controls to install untrusted files.
+
+## Browser extension release candidates
+
+Unzip the bundle corresponding to your browser. Chromium candidate: Chrome, Brave, Edge. Separate Opera and Firefox candidates use their own sidebar manifest. Use Load unpacked in the extensions manager, or Firefox's temporary add-on loader. The bundles are unsigned development candidates, not store-approved extensions. See [extension store & install guide](docs/EXTENSION-STORE.md) for privacy disclosures, permission justifications, and Safari feasibility notes. Browser runtime behavior must be verified separately per browser. The extension does not read shopping sites, inject content, or transfer data to the desktop. It can open the desktop panel on the default port on user request. See [Privacy](PRIVACY.md) for the exact storage and data-flow disclosures.
+
+## Languages / Dil seçenekleri
+
+30 locale options: Turkish, English, Spanish, Simplified Chinese, Traditional Chinese, Hindi, Arabic, French, Bengali, Portuguese, Russian, Urdu, Indonesian, German, Japanese, Vietnamese, Korean, Tamil, Telugu, Marathi, Punjabi (Gurmukhi), Persian, Swahili, Italian, Thai, Malay, Dutch, Polish, Ukrainian and Filipino. More can be added by contributing to `locales/catalog.tsv`. No numerical claim about global speaker coverage is made.
+
+The browser extension localizes the complete calculator, bulk tool, help, errors, and preference controls. Arabic, Persian and Urdu use right-to-left direction. Local decimal digits are accepted and decimal arithmetic remains exact. The desktop localizes navigation, login, safety notices, static detailed screens, and progressive JS feedback across all 30 locales (Turkish canonical, English base, and 28 assisted overlays covering `locales/desktop-en.json`). Some dynamic backend exception strings, imported statuses and demo records remain in Turkish/English. Browser language is detected on first use; manual choices are retained. Assisted translations require native-speaker review and interactive RTL accessibility checks.
+
+## Portable Linux
+
+```sh
+tar -xzf dist/esnafci-linux-portable-0.22.1-rc3.tar.gz
+cd Esnafci-Linux
+./esnafci --demo
+```
+
+Requires Python, Pillow, openpyxl and defusedxml already available on the host. This is not AppImage and is not a self-contained runtime; installation-free for Esnafci itself. Tested by extraction and local HTTP smoke. Installed and portable persistent modes share the same user's database, so do not run them simultaneously. Optional account-only application-menu install: from the extracted folder run `python3 install-user.py` (no sudo); start `~/.local/bin/esnafci-portable --demo`. Separate versioned application files never overwrite the Debian package.
+
+## Development and trust
+
+Excel import requires openpyxl with active defusedxml protection. If that protection is missing or disabled, XLSX import is refused; CSV remains available. Existing import size and atomicity limits remain.
+
+Run `python test_all.py` with Python, Pillow, openpyxl, defusedxml and Node installed. It executes historical unit/HTTP tests, synthetic marketplace fixtures and plain JavaScript tests. It is not a security audit or proof of live integrations.
+
+The source is available under [Apache-2.0](LICENSE); third-party dependencies retain their own licenses and notices. Review [third-party notices](THIRD_PARTY_NOTICES.md) before redistributing native bundles. No API secrets or real customer data belong in this repository.
+
+**Project visibility:** if this genuinely helps you, a GitHub star or constructive issue is welcome. [Explore AI-MAM Core](https://ai-mam-core.pages.dev). No sponsorship or advertising account is active in this release.
+
+For Linux, run `python3 verify_linux.py` to execute all regressions and validate the five distribution archives, extracted Debian/portable startup, login and non-overwriting migration. Use `--packages-only` to skip source regressions. Requires Python, Node, Pillow, openpyxl, defusedxml, dpkg-deb and tar. No installation or real database changes are made.
+
+### Real browser smoke (optional)
+With Playwright and a compatible installed Chromium browser, run `python3 verify_linux.py --browser`. An explicit existing browser path can be supplied using `--browser-executable /path/to/chromium`. For Mozilla Firefox (via Marionette temporary add-on), run `python3 verify_linux.py --firefox` (or `python3 packaging/smoke_firefox.py`). No browser or package is downloaded automatically. Both smokes use a fresh temporary profile and synthetic demo data. Missing prerequisites or unsupported unpacked extension loading return BLOCKED (exit 2), not PASS. Brave, Edge, and Opera require separate runtime checks on environments where they are installed.
+
+Read [localization contribution notes](docs/LOCALIZATION.md) for translation coverage and data-safety rules.

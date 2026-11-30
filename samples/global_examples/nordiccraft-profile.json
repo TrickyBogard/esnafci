@@ -1,0 +1,136 @@
+{
+  "format": "commerce-hub-channel-profile-v1",
+  "profile_version": 1,
+  "channel_slug": "nordiccraft-eu",
+  "channel_name": "NordicCraft EU",
+  "description": "Synthetic unlisted EU craft marketplace profile (EUR, cp1252, semicolon CSV, multi-sheet XLSX).",
+  "panel_url": "https://seller.nordiccraft.example.invalid/portal",
+  "panel_url_source": "user_defined",
+  "connection_method": "file_transfer",
+  "connection_state": "synthetic_example",
+  "verified_live": false,
+  "currency": "EUR",
+  "price_display": "two_decimals",
+  "file_format": "csv",
+  "date_format": "DD.MM.YYYY",
+  "encoding": "cp1252",
+  "delimiter": ";",
+  "decimal_separator": ",",
+  "thousands_separator": ".",
+  "sheet_name": "ListingUpload",
+  "header_row": 3,
+  "data_start_row": 4,
+  "import_mappings": {
+    "products": {
+      "fields": {
+        "sku": "Artikelnr",
+        "name": "Titel",
+        "barcode": "EAN",
+        "cost": "Einkaufspreis",
+        "stock": "Bestand",
+        "brand": "Marke",
+        "category": "Kategorie",
+        "channel_sku": "ShopID",
+        "price": "Verkaufspreis",
+        "commission": "Provision"
+      },
+      "constants": {
+        "currency": "EUR"
+      },
+      "lookups": {},
+      "concats": {},
+      "validations": {
+        "name": {
+          "max_length": 180
+        }
+      }
+    },
+    "finance_transactions": {
+      "fields": {
+        "event_id": "BelegNr",
+        "event_date": "Buchungsdatum",
+        "order_id": "BestellNr",
+        "payout_id": "AuszahlungNr",
+        "amount": "Betrag"
+      },
+      "constants": {
+        "channel": "NordicCraft EU",
+        "currency": "EUR"
+      },
+      "lookups": {
+        "kind": {
+          "source": "Typ",
+          "map": {
+            "Verkauf": "SALE_CREDIT",
+            "Gebühr": "COMMISSION",
+            "Versand": "SHIPPING",
+            "Rückerstattung": "REFUND"
+          }
+        }
+      },
+      "concats": {},
+      "validations": {}
+    }
+  },
+  "export_templates": {
+    "default": {
+      "output_format": "xlsx",
+      "sheet_name": "ListingUpload",
+      "header_row": 3,
+      "data_start_row": 4,
+      "columns": [
+        {
+          "target": "SellerSKU",
+          "source": "sku",
+          "constant": ""
+        },
+        {
+          "target": "ChannelItemID",
+          "source": "channel_sku",
+          "constant": ""
+        },
+        {
+          "target": "ProductTitle",
+          "source": "name",
+          "constant": ""
+        },
+        {
+          "target": "EAN13",
+          "source": "barcode",
+          "constant": ""
+        },
+        {
+          "target": "Condition",
+          "source": "",
+          "constant": "New"
+        },
+        {
+          "target": "Currency",
+          "source": "currency",
+          "constant": ""
+        },
+        {
+          "target": "SalePrice",
+          "source": "price",
+          "constant": ""
+        },
+        {
+          "target": "Quantity",
+          "source": "stock",
+          "constant": ""
+        }
+      ],
+      "required_fields": [
+        "sku",
+        "name",
+        "barcode",
+        "price"
+      ],
+      "max_lengths": {
+        "name": 180
+      },
+      "image_url_prefix": "",
+      "require_image_url": false
+    }
+  }
+}

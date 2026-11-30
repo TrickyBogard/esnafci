@@ -1,0 +1,22 @@
+[
+  {
+    "order_no": "TG-ORD-701",
+    "line_no": "1",
+    "date": "2026/11/18",
+    "sku": "TG-001",
+    "qty": 2,
+    "gross": "7000",
+    "disc": "0",
+    "unit_cost": "1800"
+  },
+  {
+    "order_no": "TG-ORD-702",
+    "line_no": "1",
+    "date": "2026/11/19",
+    "sku": "TG-002",
+    "qty": 1,
+    "gross": "4200",
+    "disc": "200",
+    "unit_cost": "2200"
+  }
+]

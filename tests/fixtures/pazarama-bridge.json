@@ -1,0 +1,40 @@
+{
+  "format": "commerce-hub-read-v1",
+  "channel": "Pazarama",
+  "products": [
+    {
+      "external_id": "PZ-DEMO-P1",
+      "title": "Örnek kupa",
+      "sku": "DEMO-PZ-001",
+      "barcode": "0000000000021",
+      "stock": 5,
+      "sale_price": "125.50",
+      "currency": "TRY"
+    },
+    {
+      "external_id": "PZ-DEMO-P2",
+      "title": "Örnek defter",
+      "sku": "DEMO-PZ-002",
+      "barcode": null,
+      "stock": null,
+      "sale_price": null,
+      "currency": null
+    }
+  ],
+  "orders": [
+    {
+      "external_id": "PZ-DEMO-O1",
+      "order_number": "PZ-DEMO-O1",
+      "status": "DEMO",
+      "record_kind": "order",
+      "lines": [
+        {
+          "sku": "DEMO-PZ-001",
+          "quantity": 1,
+          "external_product_id": "PZ-DEMO-P1",
+          "external_line_id": "PZ-DEMO-L1"
+        }
+      ]
+    }
+  ]
+}

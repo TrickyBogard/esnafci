@@ -1,0 +1,83 @@
+# Esnafci — Türkçe kurulum ve kullanım
+
+Türkiye'de başlayan ücretsiz ve açık kaynaklı bağımsız proje. Yeni marka adı için resmî marka incelemesi henüz tamamlanmadı. Eski yerel veri yolları ve dosya formatları uyumluluk için aynen korunur.
+
+v0.22.1-rc3, evrensel kanal profili, dosya eşleştirme sihirbazı, güvenli yükleme şablonu dışa aktarımı ve RC2 özelliklerini koruyan açık kaynak yayın adayıdır. Ücretli özellik, abonelik, hesap zorunluluğu, izleyici veya reklam ağı yok. Masaüstünde ve eklentide 30 dil desteği vardır (Türkçe ana kaynak, İngilizce temel sözlük ve 28 dil için yardımcı masaüstü çevirileri — ana dili konuşan insan incelemesi ve etkileşimli RTL erişilebilirlik kontrolü beklenmektedir). Dinamik hata istisnaları ve örnek veri kayıtlarının bir kısmı Türkçe/İngilizce kalabilir. Canlı API doğrulanmadı; mağazaya yazma ve canlı tarayıcı otomasyonu kapalıdır. Makro, formül, harici bağlantı, gömülü nesne, pivot/çizim içeren XLSX şablonları ve 3 ondalıklı para birimleri (ör. BHD, KWD) desteklenmez ve açıkça reddedilir.
+
+## Proje durumu
+
+Esnafci bağımsız bir açık kaynak yazılım projesidir. Herhangi bir pazaryerinin resmî entegratörü, iş ortağı veya onaylı ürünü değildir. Pazaryeri adları yalnızca uyumluluk hedeflerini belirtmek için kullanılır; bağlılık veya onay iddiası yoktur. Canlı bağlantılar ve üretim kullanımı doğrulanmadan üretime hazır olduğu ileri sürülmez.
+
+**Çıkış noktası:** Proje, çevrimiçi satış yapan yakınımıza yardımcı olmak için yapay zekâ desteğiyle geliştirilmiş küçük bir kişisel araçtan doğdu. Geliştirici pazaryeri satıcısı veya profesyonel hizmet sağlayıcısı değildir. Yazılım ücretsiz ve açık kaynak olarak paylaşılır; profesyonel satıcı desteği ya da resmî entegrasyon vaadi vermez.
+
+## Linux Mint / Ubuntu
+
+İndirdiğin ana paketi aç, çalışma klasöründe terminal aç.
+
+```bash
+sudo apt install ./dist/esnafci_0.22.1-rc3_all.deb
+esnafci --demo
+```
+
+Kurulum bağımlılıkları eksikse apt bunları dağıtım deposundan indirir; mevcut veri silinmez. Uygulama menüsünden Esnafci'ı açarsan **normal**, kalıcı mod başlar. Demo için terminalden --demo seç. İlk gerçek kullanımda terminalde yazılan giriş kodunu tarayıcıdaki yerel giriş ekranına gir. Terminali kapatırsan yerel web sunucusu durur. Çalışan eski sürüm varsa kapat veya örneğin `esnafci --demo --port 8767` kullan.
+
+Veriler Linux'ta varsayılan olarak `~/.local/share/CommerceHub/commerce.sqlite3` içinde tutulur (mutlak XDG_DATA_HOME verilirse onun altında). Windows hedefi `%LOCALAPPDATA%/CommerceHub/commerce.sqlite3`, macOS hedefi `~/Library/Application Support/CommerceHub/commerce.sqlite3`. Windows ACL denetimi ayrıca gerekli; yerel kullanıcı profilinin izinlerine dayanır.
+
+## Kurulum yapmadan Linux taşınabilir paket
+
+```bash
+tar -xzf dist/esnafci-linux-portable-0.22.1-rc3.tar.gz
+cd Esnafci-Linux
+./esnafci --demo
+```
+
+Sistemde Python, Pillow, openpyxl ve defusedxml gerekir. AppImage değildir. Normal modda kurulu uygulamayla aynı kişisel veri konumunu kullanır; iki kopyayı eş zamanlı çalıştırma. Eski v0.19 kurulumun normal veri yolu değişmedi; zaten kurulu veri dosyan varsa yeniden taşıma yapma.
+
+## Eski verileri taşımak (isteğe bağlı)
+
+Demo için gerekmez. **Önce eski sunucuyu durdur.** Normal masaüstü uygulamasını ilk defa çalıştırmadan önce, gerçek eski veritabanı dosyasının yoluyla:
+
+```bash
+esnafci --migrate "$HOME/İndirilenler/commerce-hub-v0.18/data/commerce.sqlite3"
+```
+
+Hedef varsa üzerine yazılmaz. Kaynak değişmez. Kurulu uygulama dosyaları ile kişisel veriler ayrı tutulur. Normal yedekleme için uygulama kapalıyken veritabanını güvenli kişisel bir konuma kopyala.
+
+## Eklenti kurulumu (geliştirme testi)
+
+1. dist altında kendi tarayıcına uygun extension klasörünü kullan:
+   - Chrome / Brave / Edge: extension-chromium
+   - Firefox: extension-firefox
+   - Opera: extension-opera
+2. Chrome'da chrome://extensions, Brave'de brave://extensions, Edge'de edge://extensions. Geliştirici modu, Paketlenmemiş öğe yükle; klasörü seç.
+3. Firefox: about:debugging#/runtime/this-firefox → Geçici eklenti yükle → klasördeki manifest.json. Bu geçici yükleme tarayıcı kapanınca kaybolabilir.
+4. Opera: opera://extensions → geliştirici modu → paketlenmemiş klasörü seç (tarayıcı sürümüne göre değişebilir).
+5. Araç çubuğundaki simgeden hesaplayıcıyı aç. Desteklenen arayüzlerde yan panel de mevcut. Üç tarayıcı paketi oluşturuldu ancak gerçek tarayıcılarda çalıştırma ve mağaza onayı henüz tamamlanmadı.
+
+Fiyat / Toplu / Yardım sekmeleri; dil ve tema kaydedilir. İlk açılışta tarayıcı dili seçilir; sağ üst dil listesi ile değiştir. 30 seçeneğin hepsinde eklenti çevirisi var. Dil değişimi masaüstünde de üst menüden yapılabilir. Fiyatlar manuel girilir. Bulk bölümünde Excel'den sütunları kopyala, sonuç TSV olarak indir. Ürün verileri tarayıcı eklentisi tarafından kalıcı kaydedilmez veya gönderilmez. Yerel panel bağlantısı 8766 portu içindir; başka port başladıysa adresi elle aç.
+
+## Doğrulama
+
+Excel aktarımı için openpyxl ve etkin defusedxml koruması gerekir. Koruma eksik veya kapalıysa XLSX reddedilir; CSV çalışmaya devam eder.
+
+```bash
+python3 test_all.py
+```
+
+Python + Node testlerinin yanında altı kanalın çevrimdışı örnekleri çalışır. Canlı API veya gerçek tarayıcı testinin yerini tutmaz. Önceki sürümlerin tam işlev ve gelişim notları [burada](HISTORY-tr.md).
+
+## Projenin amacı
+
+Esnafci ücretsiz kalacak. Ayrı proje: [AI-MAM Core](https://ai-mam-core.pages.dev). Bu yalnızca ayrı projeye şeffaf bir bağlantıdır. Sponsorluk için hesap açılmadı; vergi/SGK şartları teyit edilmeden gelir tahsil edilmeyecek.
+
+Linux için tüm regresyon ve paket kontrollerini tek komutla çalıştır: `python3 verify_linux.py`. Sadece paket denetimi için `python3 verify_linux.py --packages-only`. Python, Node, Pillow, openpyxl, defusedxml, dpkg-deb ve tar gerekir. Kurulum yapmaz, gerçek veritabanına dokunmaz.
+
+Diğer Linux dağıtımlarında (Python, Pillow, openpyxl ve defusedxml önceden kuruluysa) taşınabilir arşivi açıp `python3 install-user.py` ile yalnız kendi hesabına kurabilirsin. Sudo gerekmez; DEB paketinin dosyalarını değiştirmez. Aynı sürümün üzerine yazmayı reddeder.
+
+Gerçek Chromium testi için `python3 verify_linux.py --browser`, gerçek Mozilla Firefox testi için `python3 verify_linux.py --firefox` (Playwright / yerel tarayıcı gerekir). İndirme veya mağaza işlemi yapmaz. Tarayıcı/eklenti yükleme engellenirse BLOCKED bildirir; Brave, Edge ve Opera gerçek çalışma testi kendi ortamlarında ayrıca yapılmalıdır.
+
+Mağaza ilan bilgileri, gizlilik beyanları, izin gerekçeleri ve Safari fizibilite notu için [EXTENSION-STORE.md](EXTENSION-STORE.md) ve [RELEASE.md](RELEASE.md) belgelerine bakın.
+
+## Gizlilik ve veri saklama
+
+Masaüstü uygulaması normal kullanımda yerel çalışır. Dosya sihirbazına yüklenen kaynak dosyalar başarılı aktarımda aynı işlem içinde silinir; terk edilen oturumlar uygulama açıldığında veya sihirbaz kullanıldığında 7 günden eskiyse temizlenir. En fazla 15 oturum ve dosya başına 5 MB sınırı vardır. Normalize edilmiş API okuma geçmişi her kanal ve kaynak için en fazla 20 kayıtla sınırlandırılır. Veritabanı uygulama tarafından şifrelenmez; cihaz ve yedek güvenliği kullanıcıya aittir. Uygulamayı kaldırmak veritabanını silmez. Ayrıntılar için [Gizlilik Bildirimi](../PRIVACY.md) ve [Kullanım Koşulları](../TERMS.md) belgelerine bakın.

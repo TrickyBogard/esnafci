@@ -1,0 +1,32 @@
+{
+  "format": "commerce-hub-listing-rules-v1",
+  "profiles": [
+    {
+      "sku": "EXAMPLE-SKU",
+      "category": "Ev eşyası",
+      "brand": "Örnek Marka",
+      "description": "Örnek açıklama. Gerçek ürün bilgisiyle değiştirin.",
+      "images": ["https://example.invalid/image.jpg"],
+      "attributes": {"Renk": "Mavi", "Hacim": "350 ml"}
+    }
+  ],
+  "channels": [
+    {
+      "channel": "Özel kanal örneği",
+      "brands": {"Örnek Marka": "EXAMPLE-BRAND-ID"},
+      "categories": {
+        "Ev eşyası": {
+          "id": "EXAMPLE-CATEGORY-ID",
+          "require_barcode": true,
+          "require_description": true,
+          "require_images": true,
+          "attributes": {
+            "Renk": {"id": "EXAMPLE-COLOR-ID", "required": true, "values": {"Mavi": "EXAMPLE-BLUE-ID"}},
+            "Hacim": {"id": "EXAMPLE-VOLUME-ID", "required": true, "values": null}
+          }
+        }
+      },
+      "pricing": {"currencies": {"TRY": {"commission_pct": "10.00", "minimum_contribution": "10.00"}}, "target_prices": {}}
+    }
+  ]
+}

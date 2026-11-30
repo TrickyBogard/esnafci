@@ -1,0 +1,13 @@
+const test=require("node:test"),a=require("node:assert/strict"),m=require("../extension/math.js");
+const sample={price:"150",cost:"65",discount:"0",commission:"10",shipping:"15",other:"5"};
+test("exact contribution with fixed costs",()=>a.deepEqual(m.calculate(sample),{price:15000,discount:0,sale:15000,commission:1500,contribution:5000}));
+test("decimal comma and half-up rounding",()=>{a.equal(m.decimal("12,35"),1235);a.equal(m.calculate({...sample,price:"0.01",discount:"50",commission:"50"}).discount,1);});
+test("reject invalid and oversized amounts, scientific notation, negatives, percentages",()=>{for(const v of ["1e3","-1","1.001","1000000001","NaN",""])a.throws(()=>m.decimal(v));a.throws(()=>m.calculate({...sample,commission:"100.01"}));});
+test("discount precedes commission",()=>a.deepEqual(m.calculate({...sample,discount:"20",commission:"15"}),{price:15000,discount:3000,sale:12000,commission:1800,contribution:1700}));
+test("negative contribution visible",()=>a.equal(m.calculate({...sample,price:"1"}).contribution,-8410));
+test("minimum price reaches target and previous cent fails",()=>{const r=m.targetPrice(sample,"35");a.equal(r.price,13333);a.equal(r.contribution,3500);a.ok(m.calculate({...sample,price:m.fixed(r.price-1)}).contribution<3500);});
+test("unreachable target commission 100 percent",()=>a.equal(m.targetPrice({...sample,commission:"100"},"1"),null));
+test("target calculation maximum exact, high currency values",()=>{const r=m.targetPrice({...sample,cost:"999999999.99",shipping:"0",other:"0",commission:"0"},"0.01");a.equal(r.price,100000000000);a.equal(r.contribution,1);});
+test("bulk accepts header and local decimals",()=>{const r=m.batch("SKU\tPRICE\tCOST\tDISCOUNT_PCT\tCOMMISSION_PCT\tSHIPPING\tOTHER\nABC\t150,00\t65\t0\t10\t15\t5");a.equal(r[0].contribution,5000);});
+test("bulk rejects malformed, duplicate, formula SKU and excessive rows",()=>{const row="ABC\t150\t65\t0\t10\t15\t5";for(const t of [row+"\n"+row,"X\t1\t2",row.replace("ABC","=SUM(1)"),row.replace("ABC","  +1"),Array.from({length:1001},(_,i)=>row.replace("ABC",String(i))).join("\n")])a.throws(()=>m.batch(t));});
+test("binary search exactness over varied rates",()=>{for(const disc of [0,10,49.99,99.9])for(const commission of [0,5,19.5,99.9]){const p={...sample,discount:String(disc),commission:String(commission)};const r=m.targetPrice(p,"0");if(r){a.ok(r.contribution>=0);if(r.price>1)a.ok(m.calculate({...p,price:m.fixed(r.price-1)}).contribution<0);}}});

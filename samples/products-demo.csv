@@ -1,0 +1,4 @@
+﻿sku;name;barcode;currency;cost;stock
+DEMO-001;Örnek kahve kupası;0000000000001;TRY;65.50;5
+DEMO-002;Örnek şarj kablosu;0000000000002;TRY;49.90;1
+DEMO-003;Örnek defter;0000000000003;TRY;25.75;4
