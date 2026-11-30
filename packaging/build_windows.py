@@ -12,7 +12,7 @@ from native_licenses import pillow_license_path
 from brand_assets import write_ico
 ROOT=Path(__file__).resolve().parents[1]
 # Use the OS-installed Microsoft runtime rather than redistributing its DLLs.
-_RUNTIME_PATTERN = r"(?i)^(?:vcruntime|msvcp|concrt|vcomp|vccorlib)\d+[\w]*\.dll$"
+_RUNTIME_PATTERN = r"(?i)^(?:(?:vcruntime|msvcp|concrt|vcomp|vccorlib)\d+[\w]*|(?:api-ms-win|ext-ms-win)-[\w-]+|ucrtbase(?:d)?|msvcrt|msvcr\d+)\.dll$"
 
 
 def is_microsoft_runtime(name):
@@ -41,7 +41,7 @@ def verify_no_microsoft_runtime(executable):
     unexpected = sorted(name for name in names if is_microsoft_runtime(name))
     if unexpected:
         raise RuntimeError(f"Microsoft runtime unexpectedly bundled: {unexpected}")
-    print("WINDOWS_EXTERNAL_VC_RUNTIME=PASS")
+    print("WINDOWS_EXTERNAL_VC_RUNTIME=PASS; WINDOWS_EXTERNAL_OS_UCRT=PASS")
 
 
 def build():

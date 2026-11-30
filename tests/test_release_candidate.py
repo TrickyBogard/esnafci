@@ -156,7 +156,12 @@ class ReleaseCandidateTests(unittest.TestCase):
             win.filter_spec(spec)
             runtime = [("VCRUNTIME140.dll", "", "BINARY"),
                        ("native\\vcruntime140_1.dll", "", "BINARY"),
-                       ("folder/msvcp140.dll", "", "BINARY")]
+                       ("folder/msvcp140.dll", "", "BINARY"),
+                       ("UCRTBASE.dll", "", "BINARY"),
+                       ("api-ms-win-crt-runtime-l1-1-0.dll", "", "BINARY"),
+                       ("native\\api-ms-win-core-console-l1-1-0.dll", "", "BINARY"),
+                       ("ext-ms-win-ntuser-window-l1-1-0.dll", "", "BINARY"),
+                       ("msvcrt.dll", "", "BINARY")]
             safe = [("python314.dll", "", "BINARY"), ("_ssl.pyd", "", "BINARY"),
                     ("libcrypto-3.dll", "", "BINARY")]
             a = SimpleNamespace(binaries=runtime + safe, datas=runtime + safe, pure=[])
