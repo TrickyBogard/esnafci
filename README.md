@@ -52,7 +52,7 @@ sudo apt install ./dist/esnafci_0.22.1-rc3_all.deb
 esnafci --demo
 ```
 
-For persistent mode, start Esnafci from the application menu or run `esnafci`. A terminal shows the ephemeral local access code; keep it open while working. The launcher opens your default browser at `http://127.0.0.1:8766`. Stop with Ctrl+C. Demo data is separate and temporary. No internet access is needed by the application in either ordinary UI mode.
+For persistent mode, start Esnafci from the application menu or run `esnafci`. The graphical launcher opens a private local welcome page in your default browser, without opening a terminal. Copy its access code, select **Open Esnafci**, and sign in. Use **Quit Esnafci** inside the workspace to stop the local server; merely closing the browser tab does not stop it. The private welcome file is removed on normal exit. Command-line users can still use `esnafci --no-browser` to obtain the URL and code in their existing terminal. Graphical launch must be verified on each target package. Demo data is separate and temporary. No internet access is needed by the application in either ordinary UI mode.
 
 From source (Linux Python 3.12 tested locally; Python 3.14.10 verified on macOS native CI):
 

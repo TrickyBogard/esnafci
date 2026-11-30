@@ -698,6 +698,18 @@ def handler_for(path, token, port, demo=False, access=None):
                         return self.reply(400,e(i18n.feedback("Geçersiz alan.")))
                     access.revoke(self.session_token())
                     return self.session_redirect("","/login")
+                if self.path=="/shutdown":
+                    if data or self.headers.get("Origin") != "http://"+self.headers["Host"]:
+                        return self.reply(403,"Invalid exit request.")
+                    if access is not None:
+                        access.revoke(self.session_token())
+                    try:
+                        self.reply(200, '<!doctype html><html><head><meta charset="utf-8"><title>Esnafci</title></head><body><h1>Esnafci</h1><p>Uygulama kapatıldı. / Application closed.</p><p>Bu sekmeyi kapatabilirsiniz. / You may close this tab.</p></body></html>')
+                    finally:
+                        import threading
+                        # HTTPServer.shutdown must run outside the request-serving thread.
+                        threading.Thread(target=self.server.shutdown, daemon=True).start()
+                    return
                 if self.path=="/density":
                     if set(data)!={"mode","return_to"} or data["mode"] not in ("comfortable","compact"):
                         return self.reply(400,e(i18n.feedback("Geçersiz tablo yoğunluğu.")))
@@ -1032,7 +1044,7 @@ def main():
             core.init(path)
         serve(path,args.port,args.demo)
 
-def serve(path,port,demo,open_browser=False):
+def serve(path,port,demo,open_browser=False,desktop=False):
     configure_stdio()
     # Apply local data-retention cleanup before accepting requests.
     file_wizard.init(path)
@@ -1047,19 +1059,23 @@ def serve(path,port,demo,open_browser=False):
         raise
     print(f"Tarayıcı: http://127.0.0.1:{port}",flush=True)
     if demo: print("DEMO: Geçici örnek veriler. Normal çıkışta silinir.",flush=True)
-    if access is not None:
+    from contextlib import nullcontext
+    from desktop_launch import access_page
+    from host_browser import open_access_page, open_local_browser
+    # GUI launch and windowed Windows smoke use a private file, not console output.
+    graphical = desktop and access is not None and (open_browser or sys.stdout is None)
+    if access is not None and not graphical:
         print("Yerel giriş kodu (bu başlatma için): "+access.code,flush=True)
-    print("Durdurmak için Ctrl+C. Canlı API bağlantısı yok.",flush=True)
-    if open_browser:
-        import webbrowser
-        from host_browser import open_local_browser
-        try:
-            if not open_local_browser(port):
-                print("Tarayıcıyı elle açın / Open the URL manually.",flush=True)
-        except (OSError,webbrowser.Error):
-            print("Tarayıcıyı elle açın / Open the URL manually.",flush=True)
     try:
-        server.serve_forever()
+        with (access_page(Path(path).parent, port, access.code) if graphical else nullcontext()) as welcome:
+            if open_browser:
+                # A failed browser handoff must not leave an invisible server running.
+                opened = open_access_page(welcome) if welcome else open_local_browser(port)
+                if not opened:
+                    raise SystemExit("Tarayıcı açılamadı / Could not open the browser.")
+            if not open_browser and not graphical:
+                print("Durdurmak için Ctrl+C veya uygulamadaki Çıkış. Canlı API bağlantısı yok.",flush=True)
+            server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:

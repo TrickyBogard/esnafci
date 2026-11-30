@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native_licenses import pillow_license_path
 ROOT=Path(__file__).resolve().parents[1]
 def build():
-    args=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--onefile","--console","--name","Esnafci",
+    args=[sys.executable,"-m","PyInstaller","--noconfirm","--clean","--onefile","--noconsole","--name","Esnafci",
           "--distpath",str(ROOT/"dist"),"--workpath",str(ROOT/"build"),"--specpath",str(ROOT/"build"),
           "--collect-all","PIL","--collect-all","openpyxl","--collect-all","defusedxml"]
     for directory in ("assets","samples","tests/fixtures","locales"):

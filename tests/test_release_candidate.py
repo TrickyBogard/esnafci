@@ -154,62 +154,27 @@ class ReleaseCandidateTests(unittest.TestCase):
             mac.info_plist(bundle_version="0.22.1-rc3")
 
     @unittest.skipUnless(os.name == "posix", "POSIX permissions")
-    def test_macos_launcher_passes_special_paths_safely_to_osascript(self):
+    def test_macos_launcher_passes_special_paths_safely_without_terminal(self):
         mac = _load("packaging/build_macos.py", "build_macos")
         script = mac.launcher_script()
-        self.assertNotIn('"$BIN"\'"', script)
-        self.assertIn("quoted form of (item 1 of argv)", script)
-        self.assertIn('-- "$BIN"', script)
+        self.assertNotIn("osascript", script)
+        self.assertNotIn("Terminal", script)
         with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp)
-            stub = base / "fake_osascript.py"
-            out_json = base / "captured.json"
-            stub.write_text(
-                "#!/usr/bin/env python3\n"
-                "import json, sys\n"
-                f"open({str(out_json)!r}, 'w', encoding='utf-8').write(json.dumps(sys.argv[1:]))\n",
-                encoding="utf-8",
-            )
-            stub.chmod(0o755)
-            patched_script = script.replace("/usr/bin/osascript", str(stub))
-            for folder_name in (
-                "App With Spaces",
-                "Seller's 'Quoted' App",
-                'Double "Quote" & $DOLLAR',
-                "Backtick `id` \\ Slash ğüşıöç",
-            ):
-                with self.subTest(folder=folder_name):
-                    if out_json.exists():
-                        out_json.unlink()
-                    app_dir = base / folder_name / "Esnafci.app"
-                    macos_dir = app_dir / "Contents" / "MacOS"
-                    res_bin = app_dir / "Contents" / "Resources" / "EsnafciBin" / "EsnafciBin"
-                    macos_dir.mkdir(parents=True, exist_ok=True)
-                    res_bin.parent.mkdir(parents=True, exist_ok=True)
-                    res_bin.write_text("#!/bin/sh\necho DIRECT_OK\n", encoding="utf-8")
-                    res_bin.chmod(0o755)
-                    launcher = macos_dir / "Esnafci"
-                    launcher.write_text(patched_script, encoding="utf-8")
-                    launcher.chmod(0o755)
-                    # Finder launch simulation: no arguments and non-TTY stdin/stdout -> invokes osascript with $BIN as argv[1]
-                    subprocess.run(
-                        ["/bin/sh", str(launcher)],
-                        stdin=subprocess.DEVNULL,
-                        capture_output=True,
-                        check=True,
-                    )
-                    argv = json.loads(out_json.read_text(encoding="utf-8"))
-                    self.assertEqual(argv[-2], "--")
-                    self.assertEqual(Path(argv[-1]).resolve(), res_bin.resolve())
-                    # CLI launch with argument runs binary directly
-                    cli = subprocess.run(
-                        ["/bin/sh", str(launcher), "--demo"],
-                        stdin=subprocess.DEVNULL,
-                        capture_output=True,
-                        text=True,
-                        check=True,
-                    )
-                    self.assertEqual(cli.stdout.strip(), "DIRECT_OK")
+            for folder in ("App With Spaces", "Seller's 'Quoted' App", 'Double "Quote" & $DOLLAR', "Backtick `id` ğüşıöç"):
+                with self.subTest(folder=folder):
+                    contents = Path(tmp) / folder / "Esnafci.app" / "Contents"
+                    entry = contents / "MacOS" / "Esnafci"
+                    binary = contents / "Resources" / "EsnafciBin" / "EsnafciBin"
+                    for path in (entry, binary):
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                    entry.write_text(script, encoding="utf-8")
+                    binary.write_text("#!/bin/sh\nprintf 'DIRECT_OK:%s\\n' \"$*\"\n", encoding="utf-8")
+                    for path in (entry, binary):
+                        path.chmod(0o755)
+                    for args in ([], ["--demo"]):
+                        result = subprocess.run([str(entry), *args], stdin=subprocess.DEVNULL,
+                                                capture_output=True, text=True, check=True)
+                        self.assertEqual(result.stdout.strip(), "DIRECT_OK:" + " ".join(args))
 
     def test_smoke_migration_core_resolution(self):
         mig = _load("packaging/smoke_migration.py", "smoke_migration")
@@ -327,7 +292,7 @@ class ReleaseCandidateTests(unittest.TestCase):
         with patch.object(ta.os, "name", "nt"), patch.object(ta.sys, "platform", "win32"):
             a, b = ta.classify_skips([
                 (FakeTest("test_v012.PrivateDB.test_new_database_and_folder"), "POSIX permissions"),
-                (FakeTest("test_release_candidate.ReleaseCandidateTests.test_macos_launcher_passes_special_paths_safely_to_osascript"), "POSIX permissions"),
+                (FakeTest("test_release_candidate.ReleaseCandidateTests.test_macos_launcher_passes_special_paths_safely_without_terminal"), "POSIX permissions"),
                 (FakeTest("test_v019.TestRelease.test_data_path"), "Linux XDG path"),
                 (FakeTest("test_v019.TestRelease.test_macos_data_path"), "macOS path"),
             ])

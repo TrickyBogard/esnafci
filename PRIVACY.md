@@ -48,7 +48,7 @@ Uninstalling the desktop application does not intentionally remove the user's da
 
 The desktop local UI uses a short-lived HttpOnly, SameSite=Strict session cookie in persistent mode and presentation preference cookies for theme, layout, density and language. The local HTTP request logger suppresses raw paths, query strings, headers and form data. The application does not include analytics, advertising SDKs, a project-operated telemetry endpoint, silent updates or a remote account service.
 
-The application may print a one-time local access code and local data path to the user's own terminal. Users should not publish terminal output without redaction.
+The normal desktop launch opens a private local HTML welcome file containing the per-run access code. It is stored in a new per-user directory (0700/0600 on POSIX; user-profile ACL on Windows), not in the browser URL or opener arguments. No third-party resources are loaded. Normal application exit removes the file; a crash may leave an old file whose code is invalid after that application run. Do not share the welcome page or its code. Explicit command-line use may print the per-run access code and local data path to the user's existing terminal; redact before sharing.
 
 ## 6. Who decides purposes and legal basis?
 

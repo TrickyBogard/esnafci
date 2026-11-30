@@ -41,7 +41,7 @@ def main():
     write_owned(launcher,'#!/bin/sh\n# '+MARKER+'\nexec '+command+' "$@"\n',0o755)
     # freedesktop Exec quoting, no shell evaluation.
     escaped=str(launcher).replace("\\","\\\\").replace('"','\\"').replace('$','\\$').replace('`','\\`').replace('%','%%')
-    write_owned(desktop,'[Desktop Entry]\n# '+MARKER+'\nType=Application\nName=Esnafci (Portable)\nExec="'+escaped+'"\nTerminal=true\nCategories=Office;\n',0o644)
+    write_owned(desktop,'[Desktop Entry]\n# '+MARKER+'\nType=Application\nName=Esnafci (Portable)\nExec="'+escaped+'"\nTerminal=false\nCategories=Office;\n',0o644)
     print("Installed:",target)
     print("Start:",launcher,"--demo")
     print("Existing Esnafci database was not modified.")

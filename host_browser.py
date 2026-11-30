@@ -31,3 +31,9 @@ def host_library_path():
 def open_local_browser(port):
     with host_library_path():
         return webbrowser.open(f"http://127.0.0.1:{port}", new=2)
+
+
+def open_access_page(path):
+    # The browser receives only a file URI, never the authentication code.
+    with host_library_path():
+        return webbrowser.open(path.resolve().as_uri(), new=2)

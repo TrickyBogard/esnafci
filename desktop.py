@@ -57,7 +57,7 @@ def main():
                 p.exit(1,f"Migration failed; no existing target overwritten: {exc}\n")
         core.init(path)
         print(f"Veri / Data: {path}",flush=True)
-        app.serve(path,args.port,False,open_browser=not args.no_browser)
+        app.serve(path,args.port,False,open_browser=not args.no_browser,desktop=True)
 
 if __name__=="__main__":
     main()

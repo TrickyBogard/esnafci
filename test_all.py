@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 ALLOWED_OS_SKIPS = {
     ("test_v012.PrivateDB.", "POSIX permissions"): lambda: os.name != "posix",
-    ("test_release_candidate.ReleaseCandidateTests.test_macos_launcher_passes_special_paths_safely_to_osascript", "POSIX permissions"): lambda: os.name != "posix",
+    ("test_release_candidate.ReleaseCandidateTests.test_macos_launcher_passes_special_paths_safely_without_terminal", "POSIX permissions"): lambda: os.name != "posix",
     ("test_v019.TestRelease.", "Linux XDG path"): lambda: not (os.name == "posix" and sys.platform != "darwin"),
     ("test_v019.TestRelease.", "Windows path"): lambda: os.name != "nt",
     ("test_v019.TestRelease.", "macOS path"): lambda: sys.platform != "darwin",

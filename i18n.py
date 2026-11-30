@@ -12,13 +12,17 @@ if _notice_path.is_file():
         raise ValueError("Invalid desktop translation notices")
     for _locale,_notice in _notices.items():
         LOCALES[_locale]["messages"]["partial"]=_notice
+# Desktop-only graphical launch strings; keep the extension catalog unchanged.
+_launch_strings=json.loads((Path(__file__).resolve().parent/"locales/desktop-launch.json").read_text(encoding="utf-8"))
+if set(_launch_strings)!=set(LOCALES) or any(set(v)!={"loginHelp","quitEsnafci"} or any(not isinstance(x,str) or not x.strip() for x in v.values()) for v in _launch_strings.values()):
+    raise ValueError("Invalid desktop launch localization")
 LANG=ContextVar("commerce_language",default="tr")
 def set_language(code):
     LANG.set(code if code in LOCALES else "tr")
 def current():
     return LANG.get()
 def t(key):
-    return LOCALES[current()]["messages"][key]
+    return _launch_strings[current()][key] if key in _launch_strings[current()] else LOCALES[current()]["messages"][key]
 def direction():
     return LOCALES[current()]["dir"]
 def preferred(header):

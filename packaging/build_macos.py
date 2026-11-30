@@ -19,16 +19,11 @@ NUMERIC_VERSION_RE = r"^\d+\.\d+\.\d+$"
 
 
 def launcher_script():
-    """Return POSIX launcher that passes the binary path safely as an osascript argument."""
+    """Return a direct POSIX launcher with safe path and argument handling."""
     return (
         "#!/bin/sh\n"
         'HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1\n'
         'BIN="$HERE/../Resources/EsnafciBin/EsnafciBin"\n'
-        'if [ "$#" -eq 0 ] && [ ! -t 0 ] && [ ! -t 1 ]; then\n'
-        "  exec /usr/bin/osascript -e 'on run argv' -e 'tell application \"Terminal\"' "
-        "-e 'activate' -e 'do script (quoted form of (item 1 of argv))' "
-        "-e 'end tell' -e 'end run' -- \"$BIN\"\n"
-        "fi\n"
         'exec "$BIN" "$@"\n'
     )
 
@@ -161,8 +156,7 @@ def main():
     shutil.copytree(ROOT / "licenses", resources_dir / "licenses")
     shutil.copy2(pillow_notice, resources_dir / "licenses" / "Pillow-wheel-LICENSE.txt")
 
-    # Preserve console visibility for the ephemeral access code when opened from Finder,
-    # while running directly in the caller's terminal for CLI and CI smoke tests.
+    # Invoke the binary directly; Finder launches never activate Terminal.
     launcher = macos_dir / "Esnafci"
     launcher.write_text(launcher_script(), encoding="utf-8")
     launcher.chmod(0o755)

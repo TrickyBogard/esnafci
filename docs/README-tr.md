@@ -25,7 +25,7 @@ sudo apt install ./dist/esnafci_0.22.1-rc3_all.deb
 esnafci --demo
 ```
 
-Kurulum bağımlılıkları eksikse apt bunları dağıtım deposundan indirir; mevcut veri silinmez. Uygulama menüsünden Esnafci'ı açarsan **normal**, kalıcı mod başlar. Demo için terminalden --demo seç. İlk gerçek kullanımda terminalde yazılan giriş kodunu tarayıcıdaki yerel giriş ekranına gir. Terminali kapatırsan yerel web sunucusu durur. Çalışan eski sürüm varsa kapat veya örneğin `esnafci --demo --port 8767` kullan.
+Kurulum bağımlılıkları eksikse apt bunları dağıtım deposundan indirir; mevcut veri silinmez. Uygulama menüsünden Esnafci'ı açarsan **normal**, kalıcı mod başlar. Demo için terminalden --demo seç. Masaüstünden başlatınca terminal açılmaz; varsayılan tarayıcıda özel bir karşılama sayfası açılır. Giriş kodunu kopyalayıp **Esnafci’yi aç** düğmesini seç ve yerel giriş ekranına yapıştır. Uygulama içindeki **Esnafci’den çık** düğmesi sunucuyu durdurur; yalnızca tarayıcı sekmesini kapatmak sunucuyu durdurmaz. Normal çıkışta geçici karşılama dosyası silinir. Komut satırını tercih edenler `esnafci --no-browser` ile mevcut terminallerinde URL ve giriş kodunu görebilir. Her hedef paket için grafiksel başlatma ayrıca doğrulanmalıdır. Çalışan eski sürüm varsa kapat veya örneğin `esnafci --demo --port 8767` kullan.
 
 Veriler Linux'ta varsayılan olarak `~/.local/share/CommerceHub/commerce.sqlite3` içinde tutulur (mutlak XDG_DATA_HOME verilirse onun altında). Windows hedefi `%LOCALAPPDATA%/CommerceHub/commerce.sqlite3`, macOS hedefi `~/Library/Application Support/CommerceHub/commerce.sqlite3`. Windows ACL denetimi ayrıca gerekli; yerel kullanıcı profilinin izinlerine dayanır.
 

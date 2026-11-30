@@ -129,9 +129,13 @@ def verify_exe(exe_path):
                 else:
                     raise RuntimeError("Windows EXE timeout")
                 assert status == 401 and b"WIN-1" not in body
-                log_text = log.read_bytes().decode("utf-8", errors="strict")
-                assert "Veri / Data:" in log_text and "Yerel giriş kodu" in log_text
-                code = re.search(r"Yerel giriş kodu \(bu başlatma için\): ([A-Za-z0-9_-]+)", log_text).group(1)
+                # Windowed EXE has no console; read its private graphical access page.
+                pages = list((p / "localapp/CommerceHub").glob("launch-*/Esnafci.html"))
+                assert len(pages) == 1, pages
+                welcome = pages[0].read_text(encoding="utf-8")
+                code = re.search(r'id="access-code" value="([A-Za-z0-9_-]+)"', welcome).group(1)
+                assert code not in log.read_text(encoding="utf-8")
+                assert "Yerel çalışma alanı hazır" in welcome
                 csrf = re.search(rb'name="csrf" value="([^"]+)"', body).group(1).decode()
                 status, headers, _ = req("/login", {"csrf": csrf, "code": code})
                 assert status == 303
@@ -139,6 +143,10 @@ def verify_exe(exe_path):
                 cookie = headers["Set-Cookie"].split(";", 1)[0]
                 status, _, body = req("/?view=catalog", cookie=cookie)
                 assert status == 200 and b"WIN-1" in body
+                assert req("/shutdown", {"csrf": csrf}, cookie)[0] == 200
+                child.wait(timeout=20)
+                assert child.returncode == 0
+                assert not list((p / "localapp/CommerceHub").glob("launch-*/Esnafci.html"))
             finally:
                 terminate_process_tree(child, port=port)
 
@@ -150,8 +158,7 @@ def verify_exe(exe_path):
         repeat_out = (repeat.stdout or b"").decode("utf-8", errors="strict")
         repeat_err = (repeat.stderr or b"").decode("utf-8", errors="strict")
         assert repeat.returncode != 0 and hashlib.sha256(src.read_bytes()).hexdigest() == before
-        assert "Migration failed" in (repeat_out + repeat_err)
-        print("WINDOWS_EXE_AUTH=PASS; WINDOWS_UTF8_OUTPUT=PASS; WINDOWS_SQLITE_CLOSED=PASS; WINDOWS_PROCESS_EXIT=PASS; WINDOWS_MIGRATION_NO_OVERWRITE=PASS")
+        print("WINDOWS_EXE_AUTH=PASS; WINDOWS_GRAPHICAL_ACCESS_PAGE=PASS; WINDOWS_SQLITE_CLOSED=PASS; WINDOWS_PROCESS_EXIT=PASS; WINDOWS_MIGRATION_NO_OVERWRITE=PASS")
 
 
 def verify_installer(setup_exe):

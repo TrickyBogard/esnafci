@@ -1,0 +1,122 @@
+{
+  "tr": {
+    "loginHelp": "Bu başlatmaya ait giriş kodunu girin. Bu bir API anahtarı değildir.",
+    "quitEsnafci": "Esnafci'den çık"
+  },
+  "en": {
+    "loginHelp": "Enter the access code for this application run. It is not an API key.",
+    "quitEsnafci": "Quit Esnafci"
+  },
+  "es": {
+    "loginHelp": "Introduce el código de acceso de esta ejecución. No es una clave API.",
+    "quitEsnafci": "Salir de Esnafci"
+  },
+  "zh-Hans": {
+    "loginHelp": "请输入本次启动的访问码。这不是 API 密钥。",
+    "quitEsnafci": "退出 Esnafci"
+  },
+  "zh-Hant": {
+    "loginHelp": "請輸入本次啟動的存取碼。這不是 API 金鑰。",
+    "quitEsnafci": "結束 Esnafci"
+  },
+  "hi": {
+    "loginHelp": "इस बार ऐप चलाने के लिए दिया गया प्रवेश कोड दर्ज करें। यह API कुंजी नहीं है।",
+    "quitEsnafci": "Esnafci से बाहर निकलें"
+  },
+  "ar": {
+    "loginHelp": "أدخل رمز الوصول الخاص بتشغيل التطبيق الحالي. هذا ليس مفتاح API.",
+    "quitEsnafci": "إنهاء Esnafci"
+  },
+  "fr": {
+    "loginHelp": "Saisissez le code d'accès de cette session de lancement. Ce n'est pas une clé API.",
+    "quitEsnafci": "Quitter Esnafci"
+  },
+  "bn": {
+    "loginHelp": "এইবার অ্যাপ চালুর প্রবেশ কোড লিখুন। এটি API কী নয়।",
+    "quitEsnafci": "Esnafci বন্ধ করুন"
+  },
+  "pt": {
+    "loginHelp": "Introduza o código de acesso desta execução. Não é uma chave API.",
+    "quitEsnafci": "Sair do Esnafci"
+  },
+  "ru": {
+    "loginHelp": "Введите код доступа для текущего запуска приложения. Это не ключ API.",
+    "quitEsnafci": "Выйти из Esnafci"
+  },
+  "ur": {
+    "loginHelp": "ایپ کے اس بار چلنے کا رسائی کوڈ درج کریں۔ یہ API کلید نہیں ہے۔",
+    "quitEsnafci": "Esnafci بند کریں"
+  },
+  "id": {
+    "loginHelp": "Masukkan kode akses untuk sesi peluncuran ini. Ini bukan kunci API.",
+    "quitEsnafci": "Keluar dari Esnafci"
+  },
+  "de": {
+    "loginHelp": "Geben Sie den Zugangscode für diesen Programmstart ein. Dies ist kein API-Schlüssel.",
+    "quitEsnafci": "Esnafci beenden"
+  },
+  "ja": {
+    "loginHelp": "今回の起動用アクセスコードを入力してください。API キーではありません。",
+    "quitEsnafci": "Esnafci を終了"
+  },
+  "vi": {
+    "loginHelp": "Nhập mã truy cập cho lần khởi chạy này. Đây không phải khóa API.",
+    "quitEsnafci": "Thoát Esnafci"
+  },
+  "ko": {
+    "loginHelp": "이번 실행의 접근 코드를 입력하세요. API 키가 아닙니다.",
+    "quitEsnafci": "Esnafci 종료"
+  },
+  "ta": {
+    "loginHelp": "இந்த முறை செயலியைத் தொடங்கியதற்கான அணுகல் குறியீட்டை உள்ளிடவும். இது API விசை அல்ல.",
+    "quitEsnafci": "Esnafci-லிருந்து வெளியேறு"
+  },
+  "te": {
+    "loginHelp": "ఈసారి యాప్ ప్రారంభానికి సంబంధించిన యాక్సెస్ కోడ్‌ను నమోదు చేయండి. ఇది API కీ కాదు.",
+    "quitEsnafci": "Esnafci నుండి నిష్క్రమించండి"
+  },
+  "mr": {
+    "loginHelp": "या वेळी अ‍ॅप सुरू केल्यासाठीचा प्रवेश कोड प्रविष्ट करा. ही API की नाही.",
+    "quitEsnafci": "Esnafci मधून बाहेर पडा"
+  },
+  "pa": {
+    "loginHelp": "ਇਸ ਵਾਰ ਐਪ ਚਲਾਉਣ ਲਈ ਪਹੁੰਚ ਕੋਡ ਦਰਜ ਕਰੋ। ਇਹ API ਕੁੰਜੀ ਨਹੀਂ ਹੈ।",
+    "quitEsnafci": "Esnafci ਤੋਂ ਬਾਹਰ ਜਾਓ"
+  },
+  "fa": {
+    "loginHelp": "کد دسترسی مربوط به اجرای فعلی برنامه را وارد کنید. این کلید API نیست.",
+    "quitEsnafci": "خروج از Esnafci"
+  },
+  "sw": {
+    "loginHelp": "Weka msimbo wa ufikiaji wa uzinduzi huu wa programu. Huu si ufunguo wa API.",
+    "quitEsnafci": "Ondoka Esnafci"
+  },
+  "it": {
+    "loginHelp": "Inserisci il codice di accesso di questo avvio. Non è una chiave API.",
+    "quitEsnafci": "Esci da Esnafci"
+  },
+  "th": {
+    "loginHelp": "ป้อนรหัสเข้าถึงสำหรับการเปิดแอปครั้งนี้ รหัสนี้ไม่ใช่คีย์ API",
+    "quitEsnafci": "ออกจาก Esnafci"
+  },
+  "ms": {
+    "loginHelp": "Masukkan kod akses untuk pelancaran ini. Ini bukan kunci API.",
+    "quitEsnafci": "Keluar daripada Esnafci"
+  },
+  "nl": {
+    "loginHelp": "Voer de toegangscode voor deze start in. Dit is geen API-sleutel.",
+    "quitEsnafci": "Esnafci afsluiten"
+  },
+  "pl": {
+    "loginHelp": "Wprowadź kod dostępu dla bieżącego uruchomienia. To nie jest klucz API.",
+    "quitEsnafci": "Zakończ Esnafci"
+  },
+  "uk": {
+    "loginHelp": "Введіть код доступу для поточного запуску. Це не ключ API.",
+    "quitEsnafci": "Закрити Esnafci"
+  },
+  "tl": {
+    "loginHelp": "Ilagay ang access code para sa paglunsad na ito. Hindi ito API key.",
+    "quitEsnafci": "Isara ang Esnafci"
+  }
+}
