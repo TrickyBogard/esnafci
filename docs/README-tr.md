@@ -18,6 +18,12 @@ Esnafci bağımsız bir açık kaynak yazılım projesidir. Herhangi bir pazarye
 
 **Esnafci'yi birlikte geliştirelim:** Programı gerçek bir mağazada günlük işlerimi yürütmek için kullanmadığımdan, gözümüzden kaçan ihtiyaçlar veya geliştirilmesi gereken işlevler olabilir. Eksik gördüğünüz özellikleri, kullanım ve erişilebilirlik zorluklarını, çeviri düzeltmelerini ve önerilerinizi [GitHub Issues](https://github.com/TrickyBogard/esnafci/issues) üzerinden paylaşmanız bizi çok mutlu eder. Anonimleştirilmiş veya sentetik örnekler kullanabilirsiniz; lütfen parola, API anahtarı, gerçek müşteri kaydı ya da başka kişisel veri paylaşmayın. Amacımız, Esnafci'yi gerçek kullanıcıların deneyimleriyle birlikte geliştirmek ve herkes için ücretsiz, anlaşılır ve kullanıcı dostu tutmaktır. Projenin kapsamı ve güvenlik sınırları içinde mümkün olan iyileştirmeleri yapmaya çalışacağız.
 
+## Windows ve macOS
+
+Windows x64 R2 taşınabilir ZIP paketi gerçek Windows derlemesi ve otomatik EXE başlatma, yerel giriş, güvenli çıkış ve verileri koruyan taşıma testlerinden geçti. ZIP'i bütünüyle ayıkla ve `Esnafci.exe` dosyasına çift tıkla; normal kullanımda terminal, Python veya Node.js gerekmiyor. Eksik Microsoft çalışma zamanı DLL uyarısı alırsan [resmî ücretsiz Microsoft x64 çalışma zamanı](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) ayrı kurulabilir. Paket imzasızdır; işletim sistemi güvenlik korumalarını devre dışı bırakma.
+
+macOS Intel ve Apple Silicon için ZIP/DMG yayın adaylarının yerel mimarilerde CI derleme ve temel çalıştırma testleri geçti. Noter onayı, Developer ID imzası ve kişisel Mac üzerinde Finder testi doğrulanmadı. Bunlar kamuya açık kararlı sürüm değil, test adaylarıdır.
+
 ## Linux Mint / Ubuntu
 
 İndirdiğin ana paketi aç, çalışma klasöründe terminal aç.
