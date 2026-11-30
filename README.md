@@ -17,11 +17,13 @@ Esnafci is an independent community software project. It is not an official inte
 
 **What has actually been tested:** automated offline product/order reads using synthetic API responses for Trendyol, Hepsiburada, Amazon Türkiye and ÇiçekSepeti; synthetic local-file bridges for Pazarama and GetirÇarşı. The checks cover 12 resource/target combinations, not real stores or API endpoints. Production access, authentication with real credentials and live end-to-end workflows are unverified. The application is not intended to replace a proven production integration or accounting system.
 
-**Origin / Köken:** This began as a small utility built with AI assistance for a personal need helping someone close to the maintainer with online selling. The maintainer is not a marketplace seller or service provider. It is shared free as a practical open-source tool, not as a promise of professional seller support or official marketplace integration.
+**Origin / Köken:** I am not an active e-commerce seller and have no hands-on experience managing real marketplace operations. I developed Esnafci with AI assistance to help someone close to me who sells online. It is intended as a free, practical open-source tool, not professional seller support or an official marketplace integration.
+
+**Help us make Esnafci better:** Because I have not used it to run a real shop, there may be missing features, confusing workflows or assumptions that need correcting. Please share your experience, usability or accessibility feedback, translation corrections and feature suggestions through [GitHub Issues](https://github.com/TrickyBogard/esnafci/issues). Anonymized or synthetic examples are welcome; never include passwords, API credentials, real customer records or other private data. The goal is to improve Esnafci together with its users and keep it free, accessible and easy to use. We will do our best to address practical improvements within the project's scope and safety limits.
 
 [🇹🇷 Türkçe rehber](docs/README-tr.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md) · [Version history (TR)](docs/HISTORY-tr.md) · [Terms](TERMS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Private release preparation: the last native CI run was on `main` commit `219fafe`, before the current privacy/legal branch. Both macOS architecture builds and smoke checks passed as unsigned candidates. Windows EXE launch/authentication/migration checks passed, but the job failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in CI. Linux was skipped in that run. The current clean repository has not run native CI; the build recipe now targets Python 3.14.10 and pins `et-xmlfile`, so all affected platform builds must be rerun before acceptance. No public release or store submission is authorized. See [test status](TEST-RESULTS.txt) and [release gates](docs/RELEASE.md).
+Private release preparation (2026-11-30): Linux Mint validation on source `8be4018` passed with 470 of 472 Python tests passing, 2 permitted OS skips, 28/28 JavaScript checks and real Chromium/Firefox runtime smokes. The [macOS CI run](https://github.com/TrickyBogard/esnafci/actions/runs/46396315648) passed on Intel and ARM64 with Python 3.14.10 (unsigned/ad-hoc ZIP and DMG candidates). The current Windows native build is not yet tested. Native license review, target-system installation checks and other release gates remain open; no public release or store submission is authorized. See [test status](TEST-RESULTS.txt), [release evidence issue](https://github.com/TrickyBogard/esnafci/issues/1) and [release gates](docs/RELEASE.md).
 
 ## What's available
 
@@ -52,7 +54,7 @@ esnafci --demo
 
 For persistent mode, start Esnafci from the application menu or run `esnafci`. A terminal shows the ephemeral local access code; keep it open while working. The launcher opens your default browser at `http://127.0.0.1:8766`. Stop with Ctrl+C. Demo data is separate and temporary. No internet access is needed by the application in either ordinary UI mode.
 
-From source (Linux, Python 3.12 tested locally; the native CI candidate is moving to Python 3.14.10 and remains unverified until the next run):
+From source (Linux Python 3.12 tested locally; Python 3.14.10 verified on macOS native CI):
 
 ```sh
 python3 -m venv .venv
@@ -64,7 +66,7 @@ python test_all.py
 
 Existing `python3 app.py --demo --port 8766` and `upgrade.py` flows remain available. Installed persistent data moves to the per-user data directory **only when you explicitly migrate**. See the [migration guide](docs/README-tr.md).
 
-Windows & macOS: source includes native build recipes (`packaging/build_windows.py`, `packaging/smoke_windows.py`, `packaging/build_macos.py`) and native CI jobs (`windows-latest`, `macos-15`, `macos-15-intel`). The previous `main` run built and smoke-tested both macOS architectures successfully as unsigned candidates. Windows EXE launch, authentication and migration checks passed, but the job failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in the CI release path pending license clearance. The current Esnafci source has not yet been tested on these native runners. See [packaging](docs/RELEASE.md). Never disable security protections or OS Gatekeeper/SmartScreen controls to install untrusted files.
+Windows & macOS: source includes native build recipes (`packaging/build_windows.py`, `packaging/smoke_windows.py`, `packaging/build_macos.py`) and native CI jobs (`windows-latest`, `macos-15`, `macos-15-intel`). The latest Esnafci macOS CI run built and smoke-tested both architectures successfully as unsigned/ad-hoc candidates. An earlier Windows build passed EXE launch, authentication and migration checks but failed during temporary-directory cleanup after the optional installer test; the installer is now disabled in the CI release path pending license clearance. The latest Windows candidate has not yet been built or tested. See [packaging](docs/RELEASE.md). Never disable security protections or OS Gatekeeper/SmartScreen controls to install untrusted files.
 
 ## Browser extension release candidates
 
@@ -94,11 +96,14 @@ Requires Python, Pillow, openpyxl and defusedxml already available on the host. 
 - AppImage: native x86_64 build recipe with frozen Python runtime, checked upstream
   tool/runtime assets, extracted-image demo and migration checks. Private candidate;
   native x86_64 Mint build, extraction, demo and migration checks passed; direct FUSE
-  launch, supported-distribution and bundled-license review pending.
+  help launch passed. Other target distributions, direct FUSE HTTP smoke and
+  bundled-license review remain pending.
 - Flatpak: private x86_64 build recipe for Freedesktop 25.08, offline hash-locked
   dependency installation and a separate sandboxed data directory. Local bundle build,
-  host-loopback and import/commit checks passed; temporary cache cleanup and installed
-  target verification remain pending; see [release build instructions](docs/RELEASE.md).
+  host-loopback, import/commit, temporary cache cleanup, installed demo and
+  uninstall test-marker preservation passed on Mint. Normal installed-mode migration,
+  broader target compatibility and bundled-license review remain pending; see
+  [release build instructions](docs/RELEASE.md).
 - Source and portable tar.gz remain available. No public distribution is authorized
   until release gates are satisfied.
 

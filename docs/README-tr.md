@@ -12,7 +12,9 @@ Esnafci bağımsız bir açık kaynak yazılım projesidir. Herhangi bir pazarye
 
 **Gerçekte test edilenler:** Trendyol, Hepsiburada, Amazon Türkiye ve ÇiçekSepeti için sentetik API yanıtlarıyla ürün/sipariş okuma; Pazarama ve GetirÇarşı için sentetik yerel dosya köprüleri. 12 kaynak/hedef kombinasyonu otomatik ve çevrimdışı kontrol edilmiştir. Bu, gerçek mağaza hesabı veya canlı API testi değildir.
 
-**Çıkış noktası:** Proje, çevrimiçi satış yapan yakınımıza yardımcı olmak için yapay zekâ desteğiyle geliştirilmiş küçük bir kişisel araçtan doğdu. Geliştirici pazaryeri satıcısı veya profesyonel hizmet sağlayıcısı değildir. Yazılım ücretsiz ve açık kaynak olarak paylaşılır; profesyonel satıcı desteği ya da resmî entegrasyon vaadi vermez.
+**Çıkış noktası:** Ben aktif bir e-ticaret satıcısı değilim ve pazaryerlerinin gerçek operasyon süreçlerinde deneyimim yok. Esnafci'yi, çevrimiçi satış yapan bir yakınıma yardımcı olmak amacıyla yapay zekâ desteğiyle geliştirdim. Proje, profesyonel satıcı desteği ya da resmî entegrasyon vaadi değil, ücretsiz ve açık kaynaklı pratik bir araçtır.
+
+**Esnafci'yi birlikte geliştirelim:** Programı gerçek bir mağazada günlük işlerimi yürütmek için kullanmadığımdan, gözümüzden kaçan ihtiyaçlar veya geliştirilmesi gereken işlevler olabilir. Eksik gördüğünüz özellikleri, kullanım ve erişilebilirlik zorluklarını, çeviri düzeltmelerini ve önerilerinizi [GitHub Issues](https://github.com/TrickyBogard/esnafci/issues) üzerinden paylaşmanız bizi çok mutlu eder. Anonimleştirilmiş veya sentetik örnekler kullanabilirsiniz; lütfen parola, API anahtarı, gerçek müşteri kaydı ya da başka kişisel veri paylaşmayın. Amacımız, Esnafci'yi gerçek kullanıcıların deneyimleriyle birlikte geliştirmek ve herkes için ücretsiz, anlaşılır ve kullanıcı dostu tutmaktır. Projenin kapsamı ve güvenlik sınırları içinde mümkün olan iyileştirmeleri yapmaya çalışacağız.
 
 ## Linux Mint / Ubuntu
 
@@ -56,7 +58,7 @@ Hedef varsa üzerine yazılmaz. Kaynak değişmez. Kurulu uygulama dosyaları il
 2. Chrome'da chrome://extensions, Brave'de brave://extensions, Edge'de edge://extensions. Geliştirici modu, Paketlenmemiş öğe yükle; klasörü seç.
 3. Firefox: about:debugging#/runtime/this-firefox → Geçici eklenti yükle → klasördeki manifest.json. Bu geçici yükleme tarayıcı kapanınca kaybolabilir.
 4. Opera: opera://extensions → geliştirici modu → paketlenmemiş klasörü seç (tarayıcı sürümüne göre değişebilir).
-5. Araç çubuğundaki simgeden hesaplayıcıyı aç. Desteklenen arayüzlerde yan panel de mevcut. Üç tarayıcı paketi oluşturuldu ancak gerçek tarayıcılarda çalıştırma ve mağaza onayı henüz tamamlanmadı.
+5. Araç çubuğundaki simgeden hesaplayıcıyı aç. Desteklenen arayüzlerde yan panel de mevcut. Üç tarayıcı paketi oluşturuldu; gerçek Chromium ve Mozilla Firefox çalışma testleri geçti. Brave, Edge, Opera'nın kendi ortamlarındaki çalışma testleri ve mağaza onayı henüz tamamlanmadı.
 
 Fiyat / Toplu / Yardım sekmeleri; dil ve tema kaydedilir. İlk açılışta tarayıcı dili seçilir; sağ üst dil listesi ile değiştir. 30 seçeneğin hepsinde eklenti çevirisi var. Dil değişimi masaüstünde de üst menüden yapılabilir. Fiyatlar manuel girilir. Bulk bölümünde Excel'den sütunları kopyala, sonuç TSV olarak indir. Ürün verileri tarayıcı eklentisi tarafından kalıcı kaydedilmez veya gönderilmez. Yerel panel bağlantısı 8766 portu içindir; başka port başladıysa adresi elle aç.
 
