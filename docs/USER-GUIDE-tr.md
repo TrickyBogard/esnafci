@@ -2,7 +2,7 @@
 
 [English user guide](USER-GUIDE.md) · [Türkçe kurulum rehberi](README-tr.md) · [İndirme / Releases](https://github.com/TrickyBogard/esnafci/releases)
 
-**v0.22.1-rc3 için.** Esnafci; ürün hazırlama, dosya tabanlı işlemler ve tahmini finans hesapları için ücretsiz, bağımsız, yerel öncelikli bir çalışma alanıdır. Doğrulanmış bir canlı pazaryeri entegratörü veya muhasebe programı değildir. Bu belge sınırlı halka açık ön sürümü anlatır; kararlı sürüm değildir. İlk kapsam Linux DEB/RPM/taşınabilir ve tarayıcı geliştirme eklentileridir. Windows taşınabilir paket, bildirilen yeniden başlatma/giriş hatasının gerçek Windows incelemesi tamamlanana kadar bekletilir; macOS, AppImage ve Flatpak adayları da bekletilir. Aşağıdaki Windows adımları yalnız mevcut özel test adayları içindir. İndirmeden önce sürümde gerçekten bulunan dosyaları ve [dağıtım durumunu](RELEASE.md) kontrol edin.
+**v0.22.1-rc3 için.** Esnafci; ürün hazırlama, dosya tabanlı işlemler ve tahmini finans hesapları için ücretsiz, bağımsız, yerel öncelikli bir çalışma alanıdır. Doğrulanmış bir canlı pazaryeri entegratörü veya muhasebe programı değildir. Bu belge sınırlı halka açık ön sürümü anlatır; kararlı sürüm değildir. İlk kapsam Linux DEB/RPM/taşınabilir ve tarayıcı geliştirme eklentileridir. Windows taşınabilir paket, bildirilen yeniden başlatma/giriş hatasının gerçek Windows incelemesi tamamlanana kadar bekletilir; Intel ve Apple Silicon ZIP'leri [ayrı macOS ZIP ön sürümü](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-macos-preview) üzerinden erişilebilir; DMG, AppImage ve Flatpak bekletilir. Aşağıdaki Windows adımları yalnız mevcut özel test adayları içindir. İndirmeden önce sürümde gerçekten bulunan dosyaları ve [dağıtım durumunu](RELEASE.md) kontrol edin.
 
 ## 1. Buradan başlayın — beş dakika
 
@@ -31,7 +31,8 @@ flowchart LR
 | RPM: `esnafci-0.22.1-0.3.rc3.noarch.rpm` | Deneysel RPM yayın adayı. Hedef dağıtımda kurulum henüz doğrulanmadı. `.src.rpm` yeniden derleme içindir. |
 | Linux taşınabilir: `esnafci-linux-portable-0.22.1-rc3.tar.gz` | Arşivi açın ve içindeki `esnafci` başlatıcısını çalıştırın. Sistemde Python 3.10+, Pillow, openpyxl ve defusedxml bulunmalıdır. Kendi çalışma zamanını içeren AppImage değildir. |
 | Tarayıcı eklentisi: Chromium, Firefox veya Opera ZIP | Ayrı çalışan hesaplayıcıdır; 9. bölüme bakın. |
-| macOS Intel / Apple Silicon, AppImage, Flatpak | Test adayları veya derleme tarifleri; dağıtım incelemeleri bekleniyor. Her platformda dağıtıldığı ya da çalıştığı varsayılmamalıdır. Bakınız: [yayın durumu](RELEASE.md). |
+| macOS Intel / Apple Silicon | [ayrı macOS ZIP ön sürümü](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-macos-preview): Intel için x86_64, Apple Silicon için arm64. ZIP'i çıkarın ve Esnafci.app'i açın. İmzasız/ad-hoc, noter onaysız; kişisel Mac Finder ve yeniden giriş testleri bekleniyor. Gatekeeper engelleyebilir. En az macOS 13; CI macOS 15. |
+| DMG, AppImage, Flatpak | Bekletilir. Bakınız: [yayın durumu](RELEASE.md). |
 
 İndirilen DEB dosyasının bulunduğu klasörde Linux kurulumu:
 

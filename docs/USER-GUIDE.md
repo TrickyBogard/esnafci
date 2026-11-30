@@ -2,7 +2,7 @@
 
 [🇹🇷 Türkçe kullanım kılavuzu](USER-GUIDE-tr.md) · [Project README](../README.md) · [Downloads / Releases](https://github.com/TrickyBogard/esnafci/releases)
 
-**Applies to v0.22.1-rc3.** Esnafci is a free, independent, local-first workspace for product preparation, file-based workflows and indicative financial calculations. It is not a verified production marketplace integration or an accounting system. This guide describes the limited public preview, not a stable release. Linux DEB/RPM/portable and browser extension development ZIPs are the initial scope. Windows portable is withheld pending native investigation of a reported restart/re-login failure; macOS, AppImage and Flatpak candidates are also withheld. Windows instructions below are retained for existing private test candidates only. Check the release's actual assets and [distribution status](RELEASE.md) before downloading.
+**Applies to v0.22.1-rc3.** Esnafci is a free, independent, local-first workspace for product preparation, file-based workflows and indicative financial calculations. It is not a verified production marketplace integration or an accounting system. This guide describes the limited public preview, not a stable release. Linux DEB/RPM/portable and browser extension development ZIPs are the initial scope. Windows portable is withheld pending native investigation of a reported restart/re-login failure; Intel and Apple Silicon ZIPs are available in the [separate macOS ZIP preview](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-macos-preview); DMG, AppImage and Flatpak remain withheld. Windows instructions below are retained for existing private test candidates only. Check the release's actual assets and [distribution status](RELEASE.md) before downloading.
 
 ## 1. Start here — five minutes
 
@@ -31,7 +31,8 @@ flowchart LR
 | RPM: `esnafci-0.22.1-0.3.rc3.noarch.rpm` | Experimental RPM-format candidate. Target-distribution installation is not yet verified. The `.src.rpm` is for rebuilding, not ordinary installation. |
 | Linux portable: `esnafci-linux-portable-0.22.1-rc3.tar.gz` | Extract and run the included `esnafci` launcher; requires host Python 3.10+, Pillow, openpyxl and defusedxml. Not a self-contained AppImage. |
 | Browser extension: Chromium, Firefox or Opera ZIP | Separate manual calculator; see section 9. |
-| macOS Intel / Apple Silicon, AppImage, Flatpak | Test candidates or recipes; distribution gates remain. Do not assume availability or platform-wide compatibility. See [release status](RELEASE.md). |
+| macOS Intel / Apple Silicon | Use the [separate macOS ZIP preview](https://github.com/TrickyBogard/esnafci/releases/tag/v0.22.1-rc3-macos-preview) (x86_64 / arm64 respectively). Extract the ZIP and open Esnafci.app. Unsigned/ad-hoc, not notarized; real Finder and restart/re-login tests pending. Gatekeeper may block it. macOS 13 minimum; CI used macOS 15. |
+| DMG, AppImage, Flatpak | Withheld. See [release status](RELEASE.md). |
 
 Linux DEB installation from the folder containing the downloaded file:
 
