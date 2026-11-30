@@ -1,0 +1,5 @@
+Ubuntu Noble host-license collection (Linux AppImage candidate, 2026-11-30).
+PACKAGES.txt and package copyright files were collected from the maintainer build host after the initial artifact was built. AMD64 is the target; i386 lines are host inventory only. A blank version is not a verified installed package. Match frozen binaries to exact source package versions before distributing.
+The common-licenses/ files provide readable copies of standard license texts referenced by Debian/Ubuntu copyright files; the copyright files are unmodified. GNU licenses may also require corresponding source or relinking materials. No completeness or redistribution clearance is claimed.
+The current AppImage binary and official type-2 runtime must not be publicly distributed until the exact library inventory, copyleft/source/relinking requirements, and all other release gates are resolved.
+These host files are Linux-specific; they are not evidence about Windows, macOS, or the separate Flatpak Freedesktop runtime.

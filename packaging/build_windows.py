@@ -29,8 +29,8 @@ def build():
         bundle.write(ROOT/"dist/Esnafci.exe", "Esnafci.exe")
         for doc in ("LICENSE","NOTICE","PRIVACY.md","TERMS.md","SECURITY.md","THIRD_PARTY_NOTICES.md"):
             bundle.write(ROOT/doc, doc)
-        for license_file in sorted((ROOT/"licenses").glob("*.txt")):
-            bundle.write(license_file, "licenses/"+license_file.name)
+        for license_file in sorted((ROOT/"licenses").rglob("*.txt")):
+            bundle.write(license_file, license_file.relative_to(ROOT).as_posix())
         bundle.write(pillow_notice, "licenses/Pillow-wheel-LICENSE.txt")
 
 

@@ -1,0 +1,29 @@
+Native runtime notice sources
+
+These five files preserve upstream bytes. CPython Doc/license.rst files use a .txt extension so portable packaging includes them. Their reStructuredText markup is retained. A particular binary may have other obligations; see THIRD_PARTY_NOTICES.md.
+
+CPython-3.14.10-LICENSE.txt
+Source: https://github.com/python/cpython/blob/v3.14.10/LICENSE
+Git blob SHA-1: 20cf39097c68baa17cc566b64e76d34ebf034044
+SHA-256: b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231
+
+CPython-3.14.10-NOTICES.txt
+Source: https://github.com/python/cpython/blob/v3.14.10/Doc/license.rst
+Git blob SHA-1: 56073c9118f672e29917f0eaea7073edf253d884
+SHA-256: 8a7329b25131f64b2bea284155f0824876b1af9f4a2f970e6335751d97dfa6dd
+
+CPython-3.12.3-LICENSE.txt
+Source: https://github.com/python/cpython/blob/v3.12.3/LICENSE
+Git blob SHA-1: f26bcf4d2de6eb136e31006ca3ab447d5e488adf
+SHA-256: 3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf
+
+CPython-3.12.3-NOTICES.txt
+Source: https://github.com/python/cpython/blob/v3.12.3/Doc/license.rst
+Git blob SHA-1: 21dbd8ebf4338832fbcb807a499915fa9ffbf1cf
+SHA-256: bad93f2d7f71f6729b12cf0080951ace371acaf5e3fd6835118d53cd4bfd9120
+
+OpenSSL-3.5.9-LICENSE.txt
+Source: https://github.com/openssl/openssl/blob/openssl-3.5.9/LICENSE.txt
+Git blob SHA-1: 49cc83d2ee29d13453188217f0e4edd70c7f842f
+SHA-256: 7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a
+

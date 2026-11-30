@@ -1,5 +1,6 @@
 """Release-candidate consistency checks for RC2 version, macOS/Windows packaging, OS skips, and CI workflow."""
 import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -97,6 +98,19 @@ class ReleaseCandidateTests(unittest.TestCase):
         self.assertIn("pillow_license_path", macos)
         self.assertIn("Pillow-wheel-LICENSE.txt", macos)
 
+    def test_native_upstream_notices_are_preserved_byte_for_byte(self):
+        expected = {
+            "CPython-3.14.10-LICENSE.txt": "20cf39097c68baa17cc566b64e76d34ebf034044",
+            "CPython-3.14.10-NOTICES.txt": "56073c9118f672e29917f0eaea7073edf253d884",
+            "CPython-3.12.3-LICENSE.txt": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+            "CPython-3.12.3-NOTICES.txt": "21dbd8ebf4338832fbcb807a499915fa9ffbf1cf",
+            "OpenSSL-3.5.9-LICENSE.txt": "49cc83d2ee29d13453188217f0e4edd70c7f842f",
+        }
+        for name, digest in expected.items():
+            data = (ROOT / "licenses" / name).read_bytes()
+            blob = b"blob " + str(len(data)).encode() + b"\0" + data
+            self.assertEqual(hashlib.sha1(blob).hexdigest(), digest, name)
+
     def test_windows_portable_zip_contains_policy_docs_and_wheel_license(self):
         import zipfile
         win = _load("packaging/build_windows.py", "build_windows")
@@ -108,6 +122,8 @@ class ReleaseCandidateTests(unittest.TestCase):
             for doc in docs:
                 (root / doc).write_text(doc, encoding="utf-8")
             (root / "licenses/project.txt").write_text("license", encoding="utf-8")
+            (root / "licenses/nested").mkdir()
+            (root / "licenses/nested/source.txt").write_text("nested notice", encoding="utf-8")
             wheel = root / "wheel-license"
             wheel.write_bytes(b"wheel license test fixture")
             def mock_freeze(args, **kwargs):
@@ -124,6 +140,7 @@ class ReleaseCandidateTests(unittest.TestCase):
                     self.assertEqual(bundle.read(doc), doc.encode("utf-8"))
                 self.assertEqual(bundle.read("licenses/Pillow-wheel-LICENSE.txt"), wheel.read_bytes())
                 self.assertEqual(bundle.read("licenses/project.txt"), b"license")
+                self.assertEqual(bundle.read("licenses/nested/source.txt"), b"nested notice")
 
     def test_macos_info_plist_version_fields(self):
         mac = _load("packaging/build_macos.py", "build_macos")

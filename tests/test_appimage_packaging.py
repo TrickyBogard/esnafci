@@ -54,6 +54,19 @@ class AppImageRecipeTests(unittest.TestCase):
                 output = subprocess.check_output([str(appdir / "AppRun"), value], text=True)
                 self.assertEqual(output, value + "\n")
 
+    def test_unused_readline_must_not_be_bundled(self):
+        recipe = (ROOT / "packaging/build_appimage.py").read_text(encoding="utf-8")
+        self.assertIn('"--exclude-module", "readline"', recipe)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "libpython3.12.so").touch()
+            ai.validate_frozen_payload(root)
+            for name in ("libreadline.so.8", "readline.cpython-312-x86_64-linux-gnu.so"):
+                (root / name).touch()
+                with self.assertRaises(RuntimeError):
+                    ai.validate_frozen_payload(root)
+                (root / name).unlink()
+
     def test_frozen_browser_restores_host_and_bundle_library_paths(self):
         with patch.object(sys, "platform", "linux"), patch.object(sys, "frozen", True, create=True):
             with patch.dict(os.environ, {"LD_LIBRARY_PATH": "/bundle", "LD_LIBRARY_PATH_ORIG": "/host"}, clear=True):

@@ -114,6 +114,15 @@ def appdir_metadata(root, appdir):
     (appdir / ".DirIcon").symlink_to("esnafci.svg")
 
 
+def validate_frozen_payload(payload):
+    """Fail closed if the unused interactive Readline module/library is collected."""
+    unexpected = [str(path.relative_to(payload)) for path in payload.rglob("*")
+                  if (path.is_file() or path.is_symlink())
+                  and re.match(r"^(?:lib)?readline(?:[.-]|$)", path.name, re.I)]
+    if unexpected:
+        raise RuntimeError("Unexpected Readline in AppImage payload: " + ", ".join(unexpected))
+
+
 def build(tool, runtime, runtime_license, provenance, work, dependencies):
     appdir = work / "Esnafci.AppDir"
     appdir_metadata(ROOT, appdir)
@@ -122,7 +131,8 @@ def build(tool, runtime, runtime_license, provenance, work, dependencies):
             "--onedir", "--console", "--name", "Esnafci", "--distpath", str(native),
             "--workpath", str(work / "pyinstaller-work"), "--specpath", str(work),
             "--collect-all", "PIL", "--collect-all", "openpyxl",
-            "--collect-all", "defusedxml", "--collect-all", "et_xmlfile"]
+            "--collect-all", "defusedxml", "--collect-all", "et_xmlfile",
+            "--exclude-module", "readline"]
     for directory in RESOURCES:
         args += ["--add-data", str(ROOT / directory) + os.pathsep + directory]
     for document in POLICY:
@@ -136,6 +146,7 @@ def build(tool, runtime, runtime_license, provenance, work, dependencies):
     shutil.copytree(native / "Esnafci", payload, symlinks=True)
     if not (payload / "Esnafci").is_file():
         raise RuntimeError("Frozen executable missing")
+    validate_frozen_payload(payload)
     # Make notices accessible even without running the application.
     docs = appdir / "usr/share/doc/esnafci"
     docs.mkdir(parents=True)
@@ -170,6 +181,7 @@ def build(tool, runtime, runtime_license, provenance, work, dependencies):
     subprocess.run([str(artifact), "--appimage-extract"], cwd=extract, check=True,
                    stdout=subprocess.DEVNULL)
     extracted = extract / "squashfs-root"
+    validate_frozen_payload(extracted / "usr/bin/esnafci-bin")
     for document in (*POLICY, "licenses/Pillow-wheel-LICENSE.txt", "licenses/AppImage-runtime-LICENSE.txt", "APPIMAGE_BUILD_INFO.json"):
         original = docs / document
         installed = extracted / "usr/share/doc/esnafci" / document

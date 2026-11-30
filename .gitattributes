@@ -1,0 +1,2 @@
+# Preserve upstream license and copyright notices byte-for-byte.
+licenses/** -text
